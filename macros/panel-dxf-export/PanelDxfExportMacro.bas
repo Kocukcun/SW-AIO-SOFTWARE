@@ -893,16 +893,16 @@ Private Sub EmitEdgeEntity( _
                     If Sqr((sx - ex) ^ 2 + (sy - ey) ^ 2) < 0.01 Then
                         AddDxfCircle lyr, cx, cy, radMM
                     Else
-                        Dim aS As Double, aM As Double, aE As Double
-                        aS = Atan2Deg(sy - cy, sx - cx)
-                        aM = Atan2Deg(my - cy, mx - cx)
-                        aE = Atan2Deg(ey - cy, ex - cx)
+                        Dim angS As Double, angM As Double, angE As Double
+                        angS = Atan2Deg(sy - cy, sx - cx)
+                        angM = Atan2Deg(my - cy, mx - cx)
+                        angE = Atan2Deg(ey - cy, ex - cx)
 
                         ' DXF ARC is always CCW from startAngle to endAngle
-                        If IsAngleBetweenCCW(aM, aS, aE) Then
-                            AddDxfArc lyr, cx, cy, radMM, aS, aE
+                        If IsAngleBetweenCCW(angM, angS, angE) Then
+                            AddDxfArc lyr, cx, cy, radMM, angS, angE
                         Else
-                            AddDxfArc lyr, cx, cy, radMM, aE, aS
+                            AddDxfArc lyr, cx, cy, radMM, angE, angS
                         End If
                     End If
                 End If

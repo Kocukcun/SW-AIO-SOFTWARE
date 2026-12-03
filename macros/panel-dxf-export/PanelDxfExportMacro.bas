@@ -217,20 +217,39 @@ ErrHandler:
 End Sub
 
 Private Function BuildOutputDxfPath(ByVal swModel As SldWorks.ModelDoc2) As String
+    Dim fso As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")
+
     Dim fullPath As String
     fullPath = swModel.GetPathName
 
     If Len(fullPath) > 0 Then
-        Dim dotPos As Long
-        dotPos = InStrRev(fullPath, ".")
-        If dotPos > 0 Then
-            BuildOutputDxfPath = Left$(fullPath, dotPos - 1) & "_Panels.dxf"
-        Else
-            BuildOutputDxfPath = fullPath & "_Panels.dxf"
+        Dim parentDir As String
+        parentDir = fso.GetParentFolderName(fullPath)
+        If Len(parentDir) > 0 And fso.FolderExists(parentDir) Then
+            Dim baseName As String
+            baseName = fso.GetBaseName(fullPath)
+            BuildOutputDxfPath = fso.BuildPath(parentDir, baseName & "_Panels.dxf")
+            Exit Function
         End If
-    Else
-        BuildOutputDxfPath = Environ$("USERPROFILE") & "\Desktop\SolidWorks_Panels.dxf"
     End If
+
+    Dim wsh As Object
+    Set wsh = CreateObject("WScript.Shell")
+    Dim deskDir As String
+    deskDir = wsh.SpecialFolders("Desktop")
+    If Len(deskDir) = 0 Or Not fso.FolderExists(deskDir) Then
+        deskDir = Environ$("TEMP")
+    End If
+
+    Dim docTitle As String
+    docTitle = swModel.GetTitle
+    If Len(docTitle) = 0 Then docTitle = "SolidWorks"
+    Dim dotPos As Long
+    dotPos = InStrRev(docTitle, ".")
+    If dotPos > 0 Then docTitle = Left$(docTitle, dotPos - 1)
+
+    BuildOutputDxfPath = fso.BuildPath(deskDir, docTitle & "_Panels.dxf")
 End Function
 
 ' =============================================================================
@@ -1081,92 +1100,93 @@ Private Sub AddDxfText(ByVal lyr As String, ByVal x As Double, ByVal y As Double
 End Sub
 
 Private Sub WriteDxfFile(ByVal filePath As String)
-    Dim ff As Integer
-    ff = FreeFile
-    Open filePath For Output As #ff
+    Dim fso As Object
+    Dim ts As Object
+    Set fso = CreateObject("Scripting.FileSystemObject")
+    Set ts = fso.CreateTextFile(filePath, True, False)
 
     ' HEADER
-    Print #ff, "0": Print #ff, "SECTION"
-    Print #ff, "2": Print #ff, "HEADER"
-    Print #ff, "9": Print #ff, "$ACADVER"
-    Print #ff, "1": Print #ff, "AC1009"
-    Print #ff, "9": Print #ff, "$INSUNITS"
-    Print #ff, "70": Print #ff, "4"
-    Print #ff, "9": Print #ff, "$MEASUREMENT"
-    Print #ff, "70": Print #ff, "1"
-    Print #ff, "9": Print #ff, "$LTSCALE"
-    Print #ff, "40": Print #ff, "1.0"
-    Print #ff, "0": Print #ff, "ENDSEC"
+    ts.WriteLine "0": ts.WriteLine "SECTION"
+    ts.WriteLine "2": ts.WriteLine "HEADER"
+    ts.WriteLine "9": ts.WriteLine "$ACADVER"
+    ts.WriteLine "1": ts.WriteLine "AC1009"
+    ts.WriteLine "9": ts.WriteLine "$INSUNITS"
+    ts.WriteLine "70": ts.WriteLine "4"
+    ts.WriteLine "9": ts.WriteLine "$MEASUREMENT"
+    ts.WriteLine "70": ts.WriteLine "1"
+    ts.WriteLine "9": ts.WriteLine "$LTSCALE"
+    ts.WriteLine "40": ts.WriteLine "1.0"
+    ts.WriteLine "0": ts.WriteLine "ENDSEC"
 
     ' TABLES
-    Print #ff, "0": Print #ff, "SECTION"
-    Print #ff, "2": Print #ff, "TABLES"
+    ts.WriteLine "0": ts.WriteLine "SECTION"
+    ts.WriteLine "2": ts.WriteLine "TABLES"
 
     ' LTYPE table
-    Print #ff, "0": Print #ff, "TABLE"
-    Print #ff, "2": Print #ff, "LTYPE"
-    Print #ff, "70": Print #ff, "3"
+    ts.WriteLine "0": ts.WriteLine "TABLE"
+    ts.WriteLine "2": ts.WriteLine "LTYPE"
+    ts.WriteLine "70": ts.WriteLine "3"
 
     ' CONTINUOUS
-    Print #ff, "0": Print #ff, "LTYPE"
-    Print #ff, "2": Print #ff, "CONTINUOUS"
-    Print #ff, "70": Print #ff, "0"
-    Print #ff, "3": Print #ff, "Solid line"
-    Print #ff, "72": Print #ff, "65"
-    Print #ff, "73": Print #ff, "0"
-    Print #ff, "40": Print #ff, "0.0"
+    ts.WriteLine "0": ts.WriteLine "LTYPE"
+    ts.WriteLine "2": ts.WriteLine "CONTINUOUS"
+    ts.WriteLine "70": ts.WriteLine "0"
+    ts.WriteLine "3": ts.WriteLine "Solid line"
+    ts.WriteLine "72": ts.WriteLine "65"
+    ts.WriteLine "73": ts.WriteLine "0"
+    ts.WriteLine "40": ts.WriteLine "0.0"
 
     ' DASHED
-    Print #ff, "0": Print #ff, "LTYPE"
-    Print #ff, "2": Print #ff, "DASHED"
-    Print #ff, "70": Print #ff, "0"
-    Print #ff, "3": Print #ff, "Dashed __ __ __"
-    Print #ff, "72": Print #ff, "65"
-    Print #ff, "73": Print #ff, "2"
-    Print #ff, "40": Print #ff, "7.5"
-    Print #ff, "49": Print #ff, "5.0"
-    Print #ff, "49": Print #ff, "-2.5"
+    ts.WriteLine "0": ts.WriteLine "LTYPE"
+    ts.WriteLine "2": ts.WriteLine "DASHED"
+    ts.WriteLine "70": ts.WriteLine "0"
+    ts.WriteLine "3": ts.WriteLine "Dashed __ __ __"
+    ts.WriteLine "72": ts.WriteLine "65"
+    ts.WriteLine "73": ts.WriteLine "2"
+    ts.WriteLine "40": ts.WriteLine "7.5"
+    ts.WriteLine "49": ts.WriteLine "5.0"
+    ts.WriteLine "49": ts.WriteLine "-2.5"
 
     ' CENTER
-    Print #ff, "0": Print #ff, "LTYPE"
-    Print #ff, "2": Print #ff, "CENTER"
-    Print #ff, "70": Print #ff, "0"
-    Print #ff, "3": Print #ff, "Center ____ _ ____"
-    Print #ff, "72": Print #ff, "65"
-    Print #ff, "73": Print #ff, "4"
-    Print #ff, "40": Print #ff, "13.5"
-    Print #ff, "49": Print #ff, "8.0"
-    Print #ff, "49": Print #ff, "-2.0"
-    Print #ff, "49": Print #ff, "1.5"
-    Print #ff, "49": Print #ff, "-2.0"
-    Print #ff, "0": Print #ff, "ENDTAB"
+    ts.WriteLine "0": ts.WriteLine "LTYPE"
+    ts.WriteLine "2": ts.WriteLine "CENTER"
+    ts.WriteLine "70": ts.WriteLine "0"
+    ts.WriteLine "3": ts.WriteLine "Center ____ _ ____"
+    ts.WriteLine "72": ts.WriteLine "65"
+    ts.WriteLine "73": ts.WriteLine "4"
+    ts.WriteLine "40": ts.WriteLine "13.5"
+    ts.WriteLine "49": ts.WriteLine "8.0"
+    ts.WriteLine "49": ts.WriteLine "-2.0"
+    ts.WriteLine "49": ts.WriteLine "1.5"
+    ts.WriteLine "49": ts.WriteLine "-2.0"
+    ts.WriteLine "0": ts.WriteLine "ENDTAB"
 
     ' LAYER table
-    Print #ff, "0": Print #ff, "TABLE"
-    Print #ff, "2": Print #ff, "LAYER"
-    Print #ff, "70": Print #ff, CStr(mLayerCount)
+    ts.WriteLine "0": ts.WriteLine "TABLE"
+    ts.WriteLine "2": ts.WriteLine "LAYER"
+    ts.WriteLine "70": ts.WriteLine CStr(mLayerCount)
 
     Dim i As Long
     For i = 0 To mLayerCount - 1
-        Print #ff, "0": Print #ff, "LAYER"
-        Print #ff, "2": Print #ff, mLayerNames(i)
-        Print #ff, "70": Print #ff, "0"
-        Print #ff, "62": Print #ff, CStr(mLayerColors(i))
-        Print #ff, "6": Print #ff, mLayerLTypes(i)
+        ts.WriteLine "0": ts.WriteLine "LAYER"
+        ts.WriteLine "2": ts.WriteLine mLayerNames(i)
+        ts.WriteLine "70": ts.WriteLine "0"
+        ts.WriteLine "62": ts.WriteLine CStr(mLayerColors(i))
+        ts.WriteLine "6": ts.WriteLine mLayerLTypes(i)
     Next i
-    Print #ff, "0": Print #ff, "ENDTAB"
-    Print #ff, "0": Print #ff, "ENDSEC"
+    ts.WriteLine "0": ts.WriteLine "ENDTAB"
+    ts.WriteLine "0": ts.WriteLine "ENDSEC"
 
     ' ENTITIES
-    Print #ff, "0": Print #ff, "SECTION"
-    Print #ff, "2": Print #ff, "ENTITIES"
+    ts.WriteLine "0": ts.WriteLine "SECTION"
+    ts.WriteLine "2": ts.WriteLine "ENTITIES"
     For i = 0 To mEntityCount - 1
-        Print #ff, mEntities(i)
+        ts.WriteLine mEntities(i)
     Next i
-    Print #ff, "0": Print #ff, "ENDSEC"
-    Print #ff, "0": Print #ff, "EOF"
+    ts.WriteLine "0": ts.WriteLine "ENDSEC"
+    ts.WriteLine "0": ts.WriteLine "EOF"
 
-    Close #ff
+    ts.Close
 End Sub
 
 ' =============================================================================

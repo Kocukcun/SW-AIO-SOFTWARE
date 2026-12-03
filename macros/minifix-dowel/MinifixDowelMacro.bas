@@ -239,29 +239,16 @@ Private Function AnalyzeJoint( _
         Exit Function
     End If
 
-    ' Verify both faces are planar
-    Dim surfCam As SldWorks.Surface
-    Dim surfHost As SldWorks.Surface
-    Set surfCam = swCamFace.GetSurface
-    Set surfHost = swHostFace.GetSurface
+    ' Resolve plane (supports both analytic planes and flat B-spline / imported faces)
+    Dim nCam(2) As Double
+    Dim nHost(2) As Double
+    Dim pCam(2) As Double
+    Dim pHost(2) As Double
 
-    If Not surfCam.IsPlane Or Not surfHost.IsPlane Then
+    If Not GetFacePlane(swCamFace, nCam, pCam) Or Not GetFacePlane(swHostFace, nHost, pHost) Then
         errMsg = "Both selected faces must be flat (planar)."
         Exit Function
     End If
-
-    ' Outward normals
-    Dim vNCam As Variant
-    Dim vNHost As Variant
-    vNCam = swCamFace.Normal
-    vNHost = swHostFace.Normal
-
-    Dim nCam(2) As Double
-    Dim nHost(2) As Double
-    nCam(0) = vNCam(0): nCam(1) = vNCam(1): nCam(2) = vNCam(2)
-    nHost(0) = vNHost(0): nHost(1) = vNHost(1): nHost(2) = vNHost(2)
-    VecNormalize nCam
-    VecNormalize nHost
 
     ' Check perpendicularity
     If Abs(VecDot(nCam, nHost)) > NORMAL_TOL Then
@@ -269,17 +256,6 @@ Private Function AnalyzeJoint( _
                  "Selection 1 must be the flat cam face of the butt panel, and Selection 2 must be the receiving face of the host panel."
         Exit Function
     End If
-
-    ' Root points on planes
-    Dim camParams As Variant
-    Dim hostParams As Variant
-    camParams = surfCam.PlaneParams
-    hostParams = surfHost.PlaneParams
-
-    Dim pCam(2) As Double
-    Dim pHost(2) As Double
-    pCam(0) = camParams(3): pCam(1) = camParams(4): pCam(2) = camParams(5)
-    pHost(0) = hostParams(3): pHost(1) = hostParams(4): pHost(2) = hostParams(5)
 
     ' Joint axis U = nCam x nHost
     Dim uAxis(2) As Double
@@ -386,23 +362,12 @@ Private Function FindContactButtFace( _
     Set swFace = swBodyA.GetFirstFace
 
     Do While Not swFace Is Nothing
-        Dim swSurf As SldWorks.Surface
-        Set swSurf = swFace.GetSurface
+        Dim nF(2) As Double
+        Dim pF(2) As Double
 
-        If swSurf.IsPlane Then
-            Dim vN As Variant
-            vN = swFace.Normal
-            Dim nF(2) As Double
-            nF(0) = vN(0): nF(1) = vN(1): nF(2) = vN(2)
-            VecNormalize nF
-
+        If GetFacePlane(swFace, nF, pF) Then
             ' Outward normal of butt edge must point opposite to HostFace outward normal
             If VecDot(nF, nHost) < (-1# + NORMAL_TOL) Then
-                Dim fParams As Variant
-                fParams = swSurf.PlaneParams
-                Dim pF(2) As Double
-                pF(0) = fParams(3): pF(1) = fParams(4): pF(2) = fParams(5)
-
                 Dim diff(2) As Double
                 diff(0) = pF(0) - pHost(0)
                 diff(1) = pF(1) - pHost(1)
@@ -432,6 +397,112 @@ Private Function FindContactButtFace( _
         End If
 
         Set swFace = swFace.GetNextFace
+    Loop
+End Function
+
+' Resolves outward unit normal and a point on a planar face.
+' Supports both analytic planes (IsPlane = True) and flat B-spline / imported / split faces.
+Private Function GetFacePlane( _
+    ByVal swFace As SldWorks.Face2, _
+    ByRef outNormal() As Double, _
+    ByRef outPoint() As Double) As Boolean
+
+    GetFacePlane = False
+
+    Dim swSurf As SldWorks.Surface
+    Set swSurf = swFace.GetSurface
+    If swSurf Is Nothing Then Exit Function
+
+    ' Fast path: analytic plane
+    If swSurf.IsPlane Then
+        Dim vN As Variant
+        vN = swFace.Normal
+        outNormal(0) = vN(0): outNormal(1) = vN(1): outNormal(2) = vN(2)
+        VecNormalize outNormal
+
+        Dim pParams As Variant
+        pParams = swSurf.PlaneParams
+        outPoint(0) = pParams(3): outPoint(1) = pParams(4): outPoint(2) = pParams(5)
+        GetFacePlane = True
+        Exit Function
+    End If
+
+    ' Fallback path: flat B-spline / imported / Move-Face / Split surface
+    Dim verts() As SldWorks.Vertex
+    Dim vCount As Long
+    If Not GetOuterLoopVertices(swFace, verts, vCount) Then Exit Function
+    If vCount < 3 Then Exit Function
+
+    Dim vPt0 As Variant
+    vPt0 = verts(0).GetPoint
+    outPoint(0) = vPt0(0): outPoint(1) = vPt0(1): outPoint(2) = vPt0(2)
+
+    Dim vEval As Variant
+    vEval = swSurf.EvaluateAtPoint(outPoint(0), outPoint(1), outPoint(2))
+    If IsEmpty(vEval) Then Exit Function
+
+    outNormal(0) = vEval(0): outNormal(1) = vEval(1): outNormal(2) = vEval(2)
+    VecNormalize outNormal
+
+    ' Flip normal if face sense is opposite to underlying surface normal
+    If swFace.FaceInSurfaceSense Then
+        outNormal(0) = -outNormal(0)
+        outNormal(1) = -outNormal(1)
+        outNormal(2) = -outNormal(2)
+    End If
+
+    ' Confirm all outer-loop vertices lie on this plane (within 0.05 mm)
+    Dim i As Long
+    For i = 1 To vCount - 1
+        Dim vPt As Variant
+        vPt = verts(i).GetPoint
+        Dim d As Double
+        d = Abs((vPt(0) - outPoint(0)) * outNormal(0) + _
+                (vPt(1) - outPoint(1)) * outNormal(1) + _
+                (vPt(2) - outPoint(2)) * outNormal(2))
+        If d > 0.00005 Then Exit Function
+    Next i
+
+    GetFacePlane = True
+End Function
+
+' Collects all Vertex objects from the outer loop of a face.
+Private Function GetOuterLoopVertices( _
+    ByVal swFace As SldWorks.Face2, _
+    ByRef outVerts() As SldWorks.Vertex, _
+    ByRef outCount As Long) As Boolean
+
+    GetOuterLoopVertices = False
+    outCount = 0
+
+    Dim swLoop As SldWorks.Loop2
+    Set swLoop = swFace.GetFirstLoop
+
+    Do While Not swLoop Is Nothing
+        If swLoop.IsOuter Then
+            Dim vVerts As Variant
+            vVerts = swLoop.GetVertices
+            If Not IsEmpty(vVerts) Then
+                Dim n As Long
+                n = UBound(vVerts) - LBound(vVerts) + 1
+                ReDim outVerts(n - 1)
+                Dim i As Long
+                For i = LBound(vVerts) To UBound(vVerts)
+                    Dim swV As SldWorks.Vertex
+                    Set swV = vVerts(i)
+                    If Not swV Is Nothing Then
+                        Set outVerts(outCount) = swV
+                        outCount = outCount + 1
+                    End If
+                Next i
+                If outCount > 0 Then
+                    ReDim Preserve outVerts(outCount - 1)
+                    GetOuterLoopVertices = True
+                    Exit Function
+                End If
+            End If
+        End If
+        Set swLoop = swLoop.GetNext
     Loop
 End Function
 
@@ -731,19 +802,35 @@ Private Function CreateScopedHoleCut( _
     Set swSelMgr = swModel.SelectionManager
     Set swMathUtil = swApp.GetMathUtility
 
-    ' Select target planar face and start sketch
+    ' Select target planar face and start sketch (fall back to 3-point ref plane for flat B-spline faces)
     swModel.ClearSelection2 True
-    Dim swFaceEnt As SldWorks.Entity
-    Set swFaceEnt = targetFace
-    If Not swFaceEnt.Select4(False, Nothing) Then
-        errMsg = "Failed to select face for feature '" & featName & "'."
-        Exit Function
+    Dim swSketch As SldWorks.Sketch
+    Set swSketch = Nothing
+
+    If targetFace.GetSurface.IsPlane Then
+        Dim swFaceEnt As SldWorks.Entity
+        Set swFaceEnt = targetFace
+        If swFaceEnt.Select4(False, Nothing) Then
+            swSketchMgr.InsertSketch True
+            Set swSketch = swSketchMgr.ActiveSketch
+        End If
     End If
 
-    swSketchMgr.InsertSketch True
+    If swSketch Is Nothing Then
+        Dim swRefPlane As SldWorks.Feature
+        Set swRefPlane = CreateRefPlaneFromFace(swModel, swFeatMgr, targetFace)
+        If swRefPlane Is Nothing Then
+            errMsg = "Failed to start sketch or create reference plane for feature '" & featName & "'."
+            Exit Function
+        End If
+        swModel.ClearSelection2 True
+        swRefPlane.Select2 False, 0
+        swModel.BlankRefGeom
+        swRefPlane.Select2 False, 0
+        swSketchMgr.InsertSketch True
+        Set swSketch = swSketchMgr.ActiveSketch
+    End If
 
-    Dim swSketch As SldWorks.Sketch
-    Set swSketch = swSketchMgr.ActiveSketch
     If swSketch Is Nothing Then
         errMsg = "Failed to start sketch for feature '" & featName & "'."
         Exit Function
@@ -834,6 +921,69 @@ Private Function ExecuteBodyScopedCut( _
         True, False, _
         False, False, False, _
         SW_START_SKETCH_PLANE, 0#, False)
+End Function
+
+' Creates a Reference Plane through 3 non-collinear vertices of a flat B-spline face.
+Private Function CreateRefPlaneFromFace( _
+    ByVal swModel As SldWorks.ModelDoc2, _
+    ByVal swFeatMgr As SldWorks.FeatureManager, _
+    ByVal swFace As SldWorks.Face2) As SldWorks.Feature
+
+    Set CreateRefPlaneFromFace = Nothing
+
+    Dim verts() As SldWorks.Vertex
+    Dim vCount As Long
+    If Not GetOuterLoopVertices(swFace, verts, vCount) Then Exit Function
+    If vCount < 3 Then Exit Function
+
+    Dim p0 As Variant
+    p0 = verts(0).GetPoint
+
+    Dim idx1 As Long
+    Dim idx2 As Long
+    idx1 = -1: idx2 = -1
+
+    Dim i As Long
+    Dim j As Long
+    For i = 1 To vCount - 2
+        Dim p1 As Variant
+        p1 = verts(i).GetPoint
+        Dim v1(2) As Double
+        v1(0) = p1(0) - p0(0): v1(1) = p1(1) - p0(1): v1(2) = p1(2) - p0(2)
+        For j = i + 1 To vCount - 1
+            Dim p2 As Variant
+            p2 = verts(j).GetPoint
+            Dim v2(2) As Double
+            v2(0) = p2(0) - p0(0): v2(1) = p2(1) - p0(1): v2(2) = p2(2) - p0(2)
+            Dim cr(2) As Double
+            VecCross v1, v2, cr
+            Dim area2 As Double
+            area2 = Sqr(cr(0) * cr(0) + cr(1) * cr(1) + cr(2) * cr(2))
+            If area2 > 0.000001 Then
+                idx1 = i
+                idx2 = j
+                Exit For
+            End If
+        Next j
+        If idx1 >= 0 Then Exit For
+    Next i
+
+    If idx1 < 0 Or idx2 < 0 Then Exit Function
+
+    swModel.ClearSelection2 True
+    Dim e0 As SldWorks.Entity
+    Dim e1 As SldWorks.Entity
+    Dim e2 As SldWorks.Entity
+    Set e0 = verts(0)
+    Set e1 = verts(idx1)
+    Set e2 = verts(idx2)
+
+    If Not e0.Select4(False, Nothing) Then Exit Function
+    If Not e1.Select4(True, Nothing) Then Exit Function
+    If Not e2.Select4(True, Nothing) Then Exit Function
+
+    ' 4 = swRefPlaneReferenceConstraint_Coincident
+    Set CreateRefPlaneFromFace = swFeatMgr.InsertRefPlane(4, 0#, 4, 0#, 4, 0#)
 End Function
 
 Private Function GetNextJointIndex(ByVal swPart As SldWorks.PartDoc) As Long

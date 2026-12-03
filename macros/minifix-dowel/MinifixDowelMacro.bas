@@ -10,7 +10,7 @@ Option Explicit
 '
 ' Default Hardware Specification (18 mm board):
 '   - Minifix Cam Pocket   : Dia 15.0 mm x Depth 13.5 mm, Setback B = 34.0 mm
-'   - Minifix Bolt Shaft   : Dia  6.0 mm x Depth 34.0 mm (edge of butt panel)
+'   - Minifix Bolt Shaft   : Dia  8.0 mm x Depth 34.0 mm (edge of butt panel)
 '   - Minifix M6 Sleeve    : Dia 10.0 mm x Depth 12.0 mm (face of host panel)
 '   - Wooden Dowel (8x30)  : Dia  8.0 mm x Depth 20.0 mm (edge of butt panel)
 '                          + Dia  8.0 mm x Depth 12.0 mm (face of host panel)
@@ -37,7 +37,7 @@ Private Const CAM_DEPTH_MM As Double = 13.5
 Private Const BOLT_SETBACK_B_MM As Double = 34#
 
 ' Minifix Connecting Bolt Pass-Through (Body A - Butt Edge Face)
-Private Const BOLT_SHAFT_DIA_MM As Double = 6#
+Private Const BOLT_SHAFT_DIA_MM As Double = 8#
 Private Const BOLT_SHAFT_DEPTH_MM As Double = 34#
 
 ' Minifix M6 Sleeve / Bushing (Body B - Host Face)

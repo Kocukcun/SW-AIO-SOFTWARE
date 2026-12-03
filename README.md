@@ -6,7 +6,7 @@ A collection of SolidWorks macros, add-ins, and automation tools focused on wood
 
 | Tool | Type | Target | Description |
 | :--- | :--- | :--- | :--- |
-| [Minifix & Dowel Hole Generator](macros/minifix-dowel/README.md) | VBA Macro | Multi-Body Part (`.SLDPRT`) | Automatically drills Minifix (Ø15 cam, B=34 mm bolt, Ø6 shaft, Ø10 M6 sleeve) and Ø8×30 mm dowel holes at panel joints. |
+| [Minifix & Dowel Hole Generator](macros/minifix-dowel/README.md) | VBA Macro | Multi-Body Part (`.SLDPRT`) | Automatically drills Minifix (Ø15 cam, B=34 mm bolt, Ø8 shaft, Ø10 M6 sleeve) and Ø8×30 mm dowel holes at panel joints. |
 
 ## Repository Structure
 

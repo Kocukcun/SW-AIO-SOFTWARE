@@ -7,7 +7,7 @@ Automatically drills Minifix cam-lock and wooden dowel holes across perpendicula
 | Feature | Target Panel | Face | Diameter | Depth | Notes |
 | :--- | :--- | :--- | :---: | :---: | :--- |
 | **Minifix Cam Pocket** | Butt Panel (`BodyA`) | Selected Cam Face | Ø15.0 mm | 13.5 mm | Setback `B = 34.0 mm` from butt edge |
-| **Minifix Bolt Shaft** | Butt Panel (`BodyA`) | Contact Butt Edge | Ø6.0 mm | 34.0 mm | Centered on panel thickness (`T / 2`) |
+| **Minifix Bolt Shaft** | Butt Panel (`BodyA`) | Contact Butt Edge | Ø8.0 mm | 34.0 mm | Centered on panel thickness (`T / 2`) |
 | **Minifix M6 Sleeve** | Host Panel (`BodyB`) | Selected Host Face | Ø10.0 mm | 12.0 mm | For M6 expanding sleeve / bushing |
 | **Wooden Dowel (Edge)** | Butt Panel (`BodyA`) | Contact Butt Edge | Ø8.0 mm | 20.0 mm | For Ø8×30 mm dowel (2 mm glue clearance) |
 | **Wooden Dowel (Face)** | Host Panel (`BodyB`) | Selected Host Face | Ø8.0 mm | 12.0 mm | Safe depth for 18 mm panels |

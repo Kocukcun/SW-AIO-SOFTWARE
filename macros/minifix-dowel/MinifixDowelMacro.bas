@@ -205,11 +205,15 @@ Public Sub main()
     Exit Sub
 
 ErrHandler:
+    Dim errNum As Long
+    Dim errDesc As String
+    errNum = Err.Number
+    errDesc = Err.Description
     On Error Resume Next
     If Not swModel Is Nothing Then
         swModel.Extension.FinishRecordingUndoObject2 "Minifix & Dowel Joint (Aborted)", False
     End If
-    MsgBox "Unexpected error (" & Err.Number & "): " & Err.Description, vbCritical, "Minifix & Dowel Generator"
+    MsgBox "Unexpected error (" & CStr(errNum) & "): " & errDesc, vbCritical, "Minifix & Dowel Generator"
 End Sub
 
 ' =============================================================================
@@ -427,6 +431,9 @@ Private Function GetFacePlane( _
         Exit Function
     End If
 
+    ' Skip obviously non-planar analytic surfaces (e.g. cylindrical holes from previous joints)
+    If swSurf.IsCylinder Or swSurf.IsCone Or swSurf.IsSphere Or swSurf.IsTorus Then Exit Function
+
     ' Fallback path: flat B-spline / imported / Move-Face / Split surface
     Dim verts() As SldWorks.Vertex
     Dim vCount As Long
@@ -482,23 +489,29 @@ Private Function GetOuterLoopVertices( _
         If swLoop.IsOuter Then
             Dim vVerts As Variant
             vVerts = swLoop.GetVertices
-            If Not IsEmpty(vVerts) Then
-                Dim n As Long
-                n = UBound(vVerts) - LBound(vVerts) + 1
-                ReDim outVerts(n - 1)
-                Dim i As Long
-                For i = LBound(vVerts) To UBound(vVerts)
-                    Dim swV As SldWorks.Vertex
-                    Set swV = vVerts(i)
-                    If Not swV Is Nothing Then
-                        Set outVerts(outCount) = swV
-                        outCount = outCount + 1
+            If IsArray(vVerts) Then
+                Dim lb As Long
+                Dim ub As Long
+                lb = LBound(vVerts)
+                ub = UBound(vVerts)
+                If ub >= lb Then
+                    Dim n As Long
+                    n = ub - lb + 1
+                    ReDim outVerts(n - 1)
+                    Dim i As Long
+                    For i = lb To ub
+                        Dim swV As SldWorks.Vertex
+                        Set swV = vVerts(i)
+                        If Not swV Is Nothing Then
+                            Set outVerts(outCount) = swV
+                            outCount = outCount + 1
+                        End If
+                    Next i
+                    If outCount > 0 Then
+                        ReDim Preserve outVerts(outCount - 1)
+                        GetOuterLoopVertices = True
+                        Exit Function
                     End If
-                Next i
-                If outCount > 0 Then
-                    ReDim Preserve outVerts(outCount - 1)
-                    GetOuterLoopVertices = True
-                    Exit Function
                 End If
             End If
         End If
@@ -525,32 +538,38 @@ Private Function GetFaceSpanAlongAxis( _
         If swLoop.IsOuter Then
             Dim vVerts As Variant
             vVerts = swLoop.GetVertices
-            If Not IsEmpty(vVerts) Then
-                Dim i As Long
-                For i = LBound(vVerts) To UBound(vVerts)
-                    Dim swVert As SldWorks.Vertex
-                    Set swVert = vVerts(i)
-                    If Not swVert Is Nothing Then
-                        Dim vPt As Variant
-                        vPt = swVert.GetPoint
-                        Dim rel(2) As Double
-                        rel(0) = vPt(0) - origin(0)
-                        rel(1) = vPt(1) - origin(1)
-                        rel(2) = vPt(2) - origin(2)
+            If IsArray(vVerts) Then
+                Dim lb As Long
+                Dim ub As Long
+                lb = LBound(vVerts)
+                ub = UBound(vVerts)
+                If ub >= lb Then
+                    Dim i As Long
+                    For i = lb To ub
+                        Dim swVert As SldWorks.Vertex
+                        Set swVert = vVerts(i)
+                        If Not swVert Is Nothing Then
+                            Dim vPt As Variant
+                            vPt = swVert.GetPoint
+                            Dim rel(2) As Double
+                            rel(0) = vPt(0) - origin(0)
+                            rel(1) = vPt(1) - origin(1)
+                            rel(2) = vPt(2) - origin(2)
 
-                        Dim proj As Double
-                        proj = VecDot(rel, axis)
+                            Dim proj As Double
+                            proj = VecDot(rel, axis)
 
-                        If Not foundAny Then
-                            outMin = proj
-                            outMax = proj
-                            foundAny = True
-                        Else
-                            If proj < outMin Then outMin = proj
-                            If proj > outMax Then outMax = proj
+                            If Not foundAny Then
+                                outMin = proj
+                                outMax = proj
+                                foundAny = True
+                            Else
+                                If proj < outMin Then outMin = proj
+                                If proj > outMax Then outMax = proj
+                            End If
                         End If
-                    End If
-                Next i
+                    Next i
+                End If
             End If
         End If
         Set swLoop = swLoop.GetNext

@@ -1,0 +1,17 @@
+# SolidWorks temporary and lock files
+~$*
+*.swj
+swxJRNL.swj
+*.bak
+
+# Visual Studio / .NET build artifacts (for future C# Add-ins)
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+
+# OS files
+.DS_Store
+Thumbs.db

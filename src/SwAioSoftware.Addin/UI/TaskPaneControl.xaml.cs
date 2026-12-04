@@ -60,7 +60,7 @@ namespace SwAioSoftware.Addin.UI
             }
             else
             {
-                UpdateStatusText.Text = "Eklenti güncel (v1.1.0).";
+                UpdateStatusText.Text = "Eklenti güncel (v1.1.1).";
             }
         }
 

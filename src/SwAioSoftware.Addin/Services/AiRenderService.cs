@@ -28,6 +28,12 @@ namespace SwAioSoftware.Addin.Services
         private static readonly HttpClient Http = new() { Timeout = TimeSpan.FromSeconds(120) };
         private const string GeminiModel = "gemini-2.5-flash-image";
 
+        static AiRenderService()
+        {
+            System.Net.ServicePointManager.SecurityProtocol |=
+                System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288;
+        }
+
         public static string GetConfigPath()
         {
             string dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "SwAioSoftware");

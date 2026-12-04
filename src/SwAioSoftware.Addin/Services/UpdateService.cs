@@ -107,10 +107,11 @@ namespace SwAioSoftware.Addin.Services
             }
             catch (Exception ex)
             {
+                string detail = ex.InnerException != null ? $"{ex.Message} ({ex.InnerException.Message})" : ex.Message;
                 return new UpdateCheckResult
                 {
                     UpdateAvailable = false,
-                    ErrorMessage = $"Bağlantı hatası: {ex.Message}"
+                    ErrorMessage = $"Bağlantı hatası: {detail}"
                 };
             }
         }
@@ -145,6 +146,9 @@ namespace SwAioSoftware.Addin.Services
 
         private static HttpClient CreateClient()
         {
+            System.Net.ServicePointManager.SecurityProtocol |=
+                System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288;
+
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd("SW-AIO-SOFTWARE-Updater");
 

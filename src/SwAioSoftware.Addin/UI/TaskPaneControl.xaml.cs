@@ -25,7 +25,6 @@ namespace SwAioSoftware.Addin.UI
         private void OnShelfPinClick(object sender, RoutedEventArgs e) => ShelfPinCommand.Execute(_swApp);
         private void OnExplodeClick(object sender, RoutedEventArgs e) => ExplodeCommand.Execute(_swApp);
         private void OnBomClick(object sender, RoutedEventArgs e) => BomBalloonCommand.Execute(_swApp);
-        private void OnTitleBlockWizardClick(object sender, RoutedEventArgs e) => TitleBlockWizardCommand.Execute(_swApp);
 
         private void OnSaveApiKeyClick(object sender, RoutedEventArgs e)
         {
@@ -53,7 +52,7 @@ namespace SwAioSoftware.Addin.UI
             }
             else
             {
-                UpdateStatusText.Text = "Eklenti güncel (v1.2.0).";
+                UpdateStatusText.Text = "Eklenti güncel (v1.2.1).";
             }
         }
 

@@ -91,7 +91,7 @@
 
         <DockPanel Grid.Row="0" Margin="0,0,0,12">
             <Border DockPanel.Dock="Right" Background="#1E1E26" BorderBrush="#2E2E38" BorderThickness="1" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
-                <TextBlock Text="v1.2.0" FontSize="10" Foreground="#60A5FA" FontWeight="SemiBold"/>
+                <TextBlock Text="v1.2.1" FontSize="10" Foreground="#60A5FA" FontWeight="SemiBold"/>
             </Border>
             <StackPanel>
                 <TextBlock Text="SW-AIO" FontSize="15" FontWeight="Bold" Foreground="#F4F4F5"/>
@@ -112,10 +112,7 @@
                         <Button Style="{StaticResource ModernBtn}" Content="Minifix Sistem" Margin="0,0,0,6" Click="OnMinifixClick"/>
                         <Button Style="{StaticResource ModernBtn}" Content="Raf Hareketli Sistem" Margin="0,0,0,6" Click="OnShelfPinClick"/>
                         <Button Style="{StaticResource ModernBtn}" Content="Patlatma Sistem" Margin="0,0,0,6" Click="OnExplodeClick"/>
-                        <Button Style="{StaticResource ModernBtn}" Content="BOM ve Balon Sistem" Margin="0,0,0,12" Click="OnBomClick"/>
-
-                        <TextBlock Text="TEKNİK RESİM" FontSize="10" FontWeight="SemiBold" Foreground="#71717A" Margin="2,0,0,6"/>
-                        <Button Style="{StaticResource AccentBtn}" Content="Antet Oluşturma Sihirbazı" Height="34" Click="OnTitleBlockWizardClick"/>
+                        <Button Style="{StaticResource ModernBtn}" Content="BOM ve Balon Sistem" Margin="0,0,0,6" Click="OnBomClick"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
@@ -131,7 +128,7 @@
                         <TextBlock Text="GÜNCELLEME" FontSize="10" FontWeight="SemiBold" Foreground="#71717A" Margin="2,0,0,6"/>
                         <Button Style="{StaticResource ModernBtn}" Content="Güncellemeleri Kontrol Et" Margin="0,0,0,6" Click="OnCheckUpdatesClick"/>
                         <Button x:Name="InstallUpdateButton" Style="{StaticResource AccentBtn}" Background="#059669" BorderBrush="#10B981" Content="İndir ve Güncelle" IsEnabled="False" Margin="0,0,0,8" Click="OnInstallUpdateClick"/>
-                        <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.2.0" Foreground="#71717A" FontSize="11" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.2.1" Foreground="#71717A" FontSize="11" TextWrapping="Wrap"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>

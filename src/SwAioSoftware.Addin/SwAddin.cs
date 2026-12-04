@@ -92,11 +92,6 @@ namespace SwAioSoftware.Addin
                 "BOM ve Balon", 4, nameof(OnBomBalloon), nameof(OnEnableAlways),
                 CommandIds.BomBalloon, (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
 
-            int cmdIndex5 = cmdGroup.AddCommandItem2(
-                "Antet Sihirbazı", -1, "Antet oluşturma ve özel özellik sihirbazını aç",
-                "Antet Sihirbazı", 5, nameof(OnTitleBlockWizard), nameof(OnEnableAlways),
-                CommandIds.TitleBlockWizard, (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
-
             cmdGroup.HasToolbar = true;
             cmdGroup.HasMenu = true;
             cmdGroup.Activate();
@@ -123,12 +118,10 @@ namespace SwAioSoftware.Addin
                             cmdGroup.CommandID[cmdIndex1],
                             cmdGroup.CommandID[cmdIndex2],
                             cmdGroup.CommandID[cmdIndex3],
-                            cmdGroup.CommandID[cmdIndex4],
-                            cmdGroup.CommandID[cmdIndex5]
+                            cmdGroup.CommandID[cmdIndex4]
                         };
                         int[] textTypes =
                         {
-                            (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow,
                             (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow,
                             (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow,
                             (int)swCommandTabButtonTextDisplay_e.swCommandTabButton_TextBelow,
@@ -206,11 +199,6 @@ namespace SwAioSoftware.Addin
         public void OnBomBalloon()
         {
             if (_swApp != null) BomBalloonCommand.Execute(_swApp);
-        }
-
-        public void OnTitleBlockWizard()
-        {
-            if (_swApp != null) TitleBlockWizardCommand.Execute(_swApp);
         }
 
         #endregion

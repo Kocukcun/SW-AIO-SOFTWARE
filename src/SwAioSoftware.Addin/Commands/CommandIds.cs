@@ -9,6 +9,5 @@ namespace SwAioSoftware.Addin.Commands
         public const int ShelfPin = 103;
         public const int Explode = 104;
         public const int BomBalloon = 105;
-        public const int TitleBlockWizard = 106;
     }
 }

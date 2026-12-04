@@ -10,6 +10,7 @@ namespace SwAioSoftware.Addin.UI
     {
         private readonly ISldWorks _swApp;
         private readonly UpdateService _updateService = new();
+        private UpdateCheckResult? _pendingUpdate;
 
         public TaskPaneControl(ISldWorks swApp)
         {
@@ -17,6 +18,7 @@ namespace SwAioSoftware.Addin.UI
             _swApp = swApp;
             RenderView.Initialize(swApp);
             ApiKeyBox.Password = AiRenderService.LoadApiKey();
+            GitHubTokenBox.Password = UpdateService.LoadGitHubToken();
         }
 
         private void OnDxfClick(object sender, RoutedEventArgs e) => DxfExportCommand.Execute(_swApp);
@@ -29,16 +31,50 @@ namespace SwAioSoftware.Addin.UI
         private void OnSaveApiKeyClick(object sender, RoutedEventArgs e)
         {
             AiRenderService.SaveApiKey(ApiKeyBox.Password);
-            UpdateStatusText.Text = "API anahtarı yerel olarak kaydedildi.";
+            UpdateStatusText.Text = "Gemini API anahtarı yerel olarak kaydedildi.";
+        }
+
+        private void OnSaveGitHubTokenClick(object sender, RoutedEventArgs e)
+        {
+            UpdateService.SaveGitHubToken(GitHubTokenBox.Password);
+            UpdateStatusText.Text = "GitHub token yerel olarak kaydedildi.";
         }
 
         private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
         {
             UpdateStatusText.Text = "Kontrol ediliyor...";
+            InstallUpdateButton.IsEnabled = false;
+
             var res = await _updateService.CheckForUpdatesAsync();
-            UpdateStatusText.Text = res.UpdateAvailable
-                ? $"Yeni sürüm mevcut: v{res.LatestVersion}"
-                : "Eklenti güncel (v1.1.0).";
+            if (!string.IsNullOrEmpty(res.ErrorMessage))
+            {
+                UpdateStatusText.Text = res.ErrorMessage;
+                return;
+            }
+
+            if (res.UpdateAvailable)
+            {
+                _pendingUpdate = res;
+                InstallUpdateButton.IsEnabled = !string.IsNullOrEmpty(res.AssetApiUrl);
+                UpdateStatusText.Text = $"Yeni sürüm mevcut: v{res.LatestVersion}. Kurmak için 'İndir ve Güncelle'ye basın.";
+            }
+            else
+            {
+                UpdateStatusText.Text = "Eklenti güncel (v1.1.0).";
+            }
+        }
+
+        private async void OnInstallUpdateClick(object sender, RoutedEventArgs e)
+        {
+            if (_pendingUpdate == null) return;
+
+            InstallUpdateButton.IsEnabled = false;
+            UpdateStatusText.Text = "Güncelleme indiriliyor...";
+
+            bool started = await _updateService.DownloadAndInstallUpdateAsync(_pendingUpdate);
+            UpdateStatusText.Text = started
+                ? "Kurulum başlatıldı! Güncellemenin tamamlanması için SolidWorks'ü kapatıp yeniden açın."
+                : "Güncelleme indirilemedi.";
         }
     }
 }

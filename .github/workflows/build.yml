@@ -9,6 +9,9 @@ on:
       - 'installer/**'
       - '.github/workflows/build.yml'
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
@@ -28,6 +31,22 @@ jobs:
 
       - name: Build Setup.exe
         run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\SwAioSoftware.iss'
+
+      - name: Extract App Version
+        id: ver
+        shell: pwsh
+        run: |
+          $line = Select-String -Path installer\SwAioSoftware.iss -Pattern '#define MyAppVersion "([^"]+)"'
+          $version = $line.Matches[0].Groups[1].Value
+          echo "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.version }}
+          name: SW-AIO-SOFTWARE v${{ steps.ver.outputs.version }}
+          files: installer/Output/*.exe
+          generate_release_notes: true
 
       - name: Upload Build Artifacts (DLL + Setup.exe)
         uses: actions/upload-artifact@v4

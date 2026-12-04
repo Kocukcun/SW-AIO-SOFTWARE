@@ -85,7 +85,7 @@ namespace SwAioSoftware.Addin.Services
         {
             resultMessage = string.Empty;
 
-            var doc = _swApp.IActiveDoc2;
+            IModelDoc2? doc = _swApp.IActiveDoc2;
             if (doc == null || doc.GetType() != (int)swDocumentTypes_e.swDocDRAWING)
             {
                 string defaultDrawTpl = _swApp.GetUserPreferenceStringValue((int)swUserPreferenceStringValue_e.swDefaultTemplateDrawing);
@@ -238,7 +238,7 @@ namespace SwAioSoftware.Addin.Services
 
                 sheet.SaveFormat(slddrtPath);
                 int errs = 0, warns = 0;
-                doc.Extension.SaveAs3(drwdotPath, (int)swSaveAsVersion_e.swSaveAsCurrentVersion, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, null, ref errs, ref warns);
+                doc.Extension.SaveAs(drwdotPath, (int)swSaveAsVersion_e.swSaveAsCurrentVersion, (int)swSaveAsOptions_e.swSaveAsOptions_Silent, null, ref errs, ref warns);
                 savedNote = $"\n\nŞablon dosyaları kaydedildi:\n- {slddrtPath}\n- {drwdotPath}";
             }
 
@@ -293,10 +293,10 @@ namespace SwAioSoftware.Addin.Services
                 var ann = (IAnnotation)lblNote.GetAnnotation();
                 ann?.SetPosition2(x + 1.5 * MmToM, y + h - 1.5 * MmToM, 0.0);
                 var tf = lblNote.GetTextFormat() as ITextFormat;
-                if (tf != null)
+                if (tf != null && ann != null)
                 {
                     tf.CharHeight = 0.0018;
-                    lblNote.SetTextFormat(0, false, tf);
+                    ann.SetTextFormat(0, false, tf);
                 }
             }
 
@@ -306,10 +306,10 @@ namespace SwAioSoftware.Addin.Services
                 var ann = (IAnnotation)valNote.GetAnnotation();
                 ann?.SetPosition2(x + 2.0 * MmToM, y + h * 0.42, 0.0);
                 var tf = valNote.GetTextFormat() as ITextFormat;
-                if (tf != null)
+                if (tf != null && ann != null)
                 {
                     tf.CharHeight = valHeightM;
-                    valNote.SetTextFormat(0, false, tf);
+                    ann.SetTextFormat(0, false, tf);
                 }
             }
         }

@@ -62,10 +62,19 @@ namespace OutdoorAds.AddIn.UI
             var addRow = new Button { Text = "Add row", Width = 80 };
             var calc = new Button { Text = "Calculate", Width = 90 };
             var export = new Button { Text = "Export Excel + PDF", Width = 140 };
+            var pickName = new Button { Text = "Pick part name...", Width = 120 };
+            var catalog = new Button { Text = "Catalog...", Width = 80 };
+            pickName.Click += (s, e) =>
+            {
+                if (_grid.CurrentRow == null || !(_grid.CurrentRow.DataBoundItem is BomLine line)) return;
+                using (var dlg = new PartNamePickerForm(_cat))
+                    if (dlg.ShowDialog(this) == DialogResult.OK) { line.PartName = dlg.SelectedName; _grid.Refresh(); }
+            };
+            catalog.Click += (s, e) => { using (var dlg = new CatalogEditorForm(_cat)) dlg.ShowDialog(this); _grid.Refresh(); };
             addRow.Click += (s, e) => _bom.Add(new BomLine { PartName = "Labor / extra", MaterialCode = "LAB-ASSEMBLY", ManualAmount = 1 });
             calc.Click += (s, e) => Recalc();
             export.Click += (s, e) => Export();
-            bottom.Controls.AddRange(new Control[] { addRow, calc, export, _total });
+            bottom.Controls.AddRange(new Control[] { addRow, pickName, catalog, calc, export, _total });
             Controls.Add(_grid); Controls.Add(top); Controls.Add(bottom);
         }
 

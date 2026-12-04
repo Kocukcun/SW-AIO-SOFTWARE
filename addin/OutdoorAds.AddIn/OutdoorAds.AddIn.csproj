@@ -49,6 +49,8 @@
     <Compile Include="Quote\ExcelQuoteWriter.cs" />
     <Compile Include="Quote\PdfQuoteWriter.cs" />
     <Compile Include="UI\QuoteForm.cs" />
+    <Compile Include="UI\CatalogEditorForm.cs" />
+    <Compile Include="UI\PartNamePickerForm.cs" />
     <Compile Include="Licensing\MachineId.cs" />
     <Compile Include="Licensing\PublicKey.cs" />
     <Compile Include="Licensing\LicenseManager.cs" />

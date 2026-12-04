@@ -24,3 +24,9 @@ DXF + nesting, LED layout and power calculation, hardware library.
 ## Open questions
 Materials and price units, currency and margin rules, quote format and branding,
 use of SolidWorks custom properties.
+
+## Roadmap reminders
+- **Online license activation** (server-side activation, revocation, seat counts) — add after v1;
+  remind the product owner when licensing/release work resumes.
+- Obfuscate the release DLL before shipping.
+- Customers (e.g. outdoor advertising companies) are just license holders; the product is generic.

@@ -45,11 +45,19 @@ namespace OutdoorAds.AddIn.Core
             int idx = grp.AddCommandItem2("BOM & Quote", -1, "BOM & Quote", "BOM & Quote",
                 0, "OnGenerateBom", "", 1,
                 (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
+            grp.AddCommandItem2("Catalog", -1, "Catalog", "Catalog", 0, "OnCatalog", "", 3,
+                (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
             grp.AddCommandItem2("License", -1, "License", "License", 0, "OnLicense", "", 2,
                 (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
             grp.HasToolbar = true;
             grp.HasMenu = true;
             grp.Activate();
+        }
+
+        public void OnCatalog()
+        {
+            using (var dlg = new OutdoorAds.AddIn.UI.CatalogEditorForm(OutdoorAds.AddIn.Costing.CatalogStore.Load()))
+                dlg.ShowDialog();
         }
 
         public void OnLicense()

@@ -1,5 +1,7 @@
+using System;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
+using SwAioSoftware.Addin.Services;
 
 namespace SwAioSoftware.Addin.Commands
 {
@@ -7,21 +9,17 @@ namespace SwAioSoftware.Addin.Commands
     {
         public static void Execute(ISldWorks swApp)
         {
-            var doc = swApp.IActiveDoc2;
-            if (doc == null || doc.GetType() != (int)swDocumentTypes_e.swDocDRAWING)
+            try
+            {
+                new BomBalloonService().Execute(swApp);
+            }
+            catch (Exception ex)
             {
                 swApp.SendMsgToUser2(
-                    "BOM ve Balon Sistem için lütfen bir Teknik Resim (.SLDDRW) belgesinde patlama görünümünü seçin.",
-                    (int)swMessageBoxIcon_e.swMbWarning,
+                    $"BOM ve Balon Sistem beklenmeyen hata: {ex.Message}",
+                    (int)swMessageBoxIcon_e.swMbStop,
                     (int)swMessageBoxBtn_e.swMbOk);
-                return;
             }
-
-            // TODO: Implement BOM_VE_BALON_Sistem logic
-            swApp.SendMsgToUser2(
-                "BOM ve Balon Sistem modülü hazır.",
-                (int)swMessageBoxIcon_e.swMbInformation,
-                (int)swMessageBoxBtn_e.swMbOk);
         }
     }
 }

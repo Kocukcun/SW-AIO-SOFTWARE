@@ -1,0 +1,44 @@
+<UserControl x:Class="SwAioSoftware.Addin.UI.TaskPaneControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="clr-namespace:SwAioSoftware.Addin.UI"
+             Background="#1E1E24" Foreground="#F3F4F6">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="SW-AIO-SOFTWARE" FontSize="16" FontWeight="Bold" Foreground="#60A5FA"/>
+            <TextBlock Text="SolidWorks 2023–2026 Hepsi Bir Arada" FontSize="11" Foreground="#9CA3AF"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1" Background="#272730" BorderBrush="#3F3F46">
+            <TabItem Header="RenderAISW">
+                <ui:RenderAiView x:Name="RenderView"/>
+            </TabItem>
+            <TabItem Header="Araçlar">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10" Spacing="8">
+                        <TextBlock Text="Hızlı Araçlar" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,4"/>
+                        <Button Content="DXF Sistemi (1:1 Panel)" Height="32" Click="OnDxfClick"/>
+                        <Button Content="Minifix Sistem" Height="32" Click="OnMinifixClick"/>
+                        <Button Content="Raf Hareketli Sistem" Height="32" Click="OnShelfPinClick"/>
+                        <Button Content="Patlatma Sistem" Height="32" Click="OnExplodeClick"/>
+                        <Button Content="BOM ve Balon Sistem" Height="32" Click="OnBomClick"/>
+                        <Separator Margin="0,6"/>
+                        <Button Content="Antet Oluşturma Sihirbazı" Height="36" Background="#2563EB" Foreground="White" Click="OnTitleBlockWizardClick"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Ayarlar">
+                <StackPanel Margin="10">
+                    <TextBlock Text="Ortam &amp; Güncelleme" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
+                    <Button Content="Güncellemeleri Kontrol Et" Height="32" Margin="0,0,0,8" Click="OnCheckUpdatesClick"/>
+                    <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.0.0" Foreground="#9CA3AF" FontSize="11" TextWrapping="Wrap"/>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

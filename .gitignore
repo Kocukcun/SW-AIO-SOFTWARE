@@ -1,17 +1,26 @@
-# SolidWorks temporary and lock files
-~$*
-*.swj
-swxJRNL.swj
-*.bak
-
-# Visual Studio / .NET build artifacts (for future C# Add-ins)
+# Visual Studio / .NET
 bin/
 obj/
 .vs/
 *.user
 *.suo
-*.cache
+*.userosscache
+*.sln.docstates
+packages/
+TestResults/
 
-# OS files
-.DS_Store
-Thumbs.db
+# Build & Installer outputs
+dist/
+installer/Output/
+*.exe
+*.msi
+
+# SolidWorks temporary & lock files
+~$*
+*.swp.bak
+*.SLDDRT.bak
+
+# Secrets / local config
+appsettings.local.json
+*.key
+.env

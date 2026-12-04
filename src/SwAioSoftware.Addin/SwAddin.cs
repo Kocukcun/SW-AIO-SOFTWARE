@@ -164,7 +164,7 @@ namespace SwAioSoftware.Addin
                 Child = _taskPaneControl
             };
 
-            _taskpaneView.DisplayWindowFromHandle(_elementHost.Handle.ToInt64());
+            _taskpaneView.DisplayWindowFromHandle(_elementHost.Handle.ToInt32());
         }
 
         private void RemoveTaskPane()

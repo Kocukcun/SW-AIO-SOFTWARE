@@ -37,7 +37,7 @@ namespace SwAioSoftware.Addin.UI
                 return;
             }
 
-            ViewportPreviewImage.Source = LoadBitmap(_lastCapturedPath);
+            ViewportPreviewImage.Source = LoadBitmap(_lastCapturedPath!);
             StatusText.Text = "Viewport yakalandı. Prompt girip render alabilirsiniz.";
         }
 

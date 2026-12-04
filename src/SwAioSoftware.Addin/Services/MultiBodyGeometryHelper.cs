@@ -194,7 +194,7 @@ namespace SwAioSoftware.Addin.Services
             swSketchMgr.AddToDB = prevAddToDB;
             swSketchMgr.InsertSketch(true);
 
-            var swSketchFeat = swPart.FeatureByPositionReverse(0);
+            var swSketchFeat = swModel.IFeatureByPositionReverse(0);
             if (swSketchFeat == null)
             {
                 errMsg = $"'{featName}' için oluşturulan eskiz bulunamadı.";

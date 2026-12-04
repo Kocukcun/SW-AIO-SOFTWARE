@@ -160,7 +160,7 @@ namespace SwAioSoftware.Addin.Services
                 }
             }
 
-            string deskDir = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+            string deskDir = System.Environment.GetFolderPath(System.Environment.SpecialFolder.DesktopDirectory);
             if (string.IsNullOrEmpty(deskDir) || !Directory.Exists(deskDir))
             {
                 deskDir = Path.GetTempPath();

@@ -63,19 +63,15 @@ namespace SwAioSoftware.Addin.Services
 
             var configMgr = doc.ConfigurationManager;
             var activeConfig = configMgr.ActiveConfiguration;
-            string? explodeViewName = activeConfig.GetExplodedViewNames() is string[] names && names.Length > 0
-                ? names[0]
-                : null;
+            string explodeViewName = "ExplView1";
 
-            if (string.IsNullOrEmpty(explodeViewName))
+            if (part.CreateExplodedView())
             {
-                explodeViewName = part.CreateExplodedView();
-            }
-
-            if (string.IsNullOrEmpty(explodeViewName))
-            {
-                swApp.SendMsgToUser2("Patlatma görünümü oluşturulamadı.", (int)swMessageBoxIcon_e.swMbStop, (int)swMessageBoxBtn_e.swMbOk);
-                return;
+                var lastFeat = doc.IFeatureByPositionReverse(0);
+                if (lastFeat != null && !string.IsNullOrEmpty(lastFeat.Name))
+                {
+                    explodeViewName = lastFeat.Name;
+                }
             }
 
             int stepCount = 0;
@@ -138,7 +134,7 @@ namespace SwAioSoftware.Addin.Services
             }
 
             doc.ClearSelection2(true);
-            part.ShowExploded2(true, explodeViewName);
+            part.ShowExploded(true, explodeViewName);
             doc.EditRebuild3();
 
             swApp.SendMsgToUser2(

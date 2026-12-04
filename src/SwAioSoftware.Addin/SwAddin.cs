@@ -252,7 +252,7 @@ namespace SwAioSoftware.Addin
     }
 
     [AttributeUsage(AttributeTargets.Class)]
-    internal sealed class DisplayNameAttribute : Attribute
+    internal sealed class DisplayNameAttribute : System.Attribute
     {
         public string Name { get; }
         public DisplayNameAttribute(string name) => Name = name;

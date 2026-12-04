@@ -21,3 +21,5 @@ bin/
 obj/
 .vs/
 *.user
+private_key.xml
+*.lic

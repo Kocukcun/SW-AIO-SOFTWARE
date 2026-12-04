@@ -49,6 +49,10 @@
     <Compile Include="Quote\ExcelQuoteWriter.cs" />
     <Compile Include="Quote\PdfQuoteWriter.cs" />
     <Compile Include="UI\QuoteForm.cs" />
+    <Compile Include="Licensing\MachineId.cs" />
+    <Compile Include="Licensing\PublicKey.cs" />
+    <Compile Include="Licensing\LicenseManager.cs" />
+    <Compile Include="Licensing\LicenseForm.cs" />
   </ItemGroup>
   <ItemGroup>
     <EmbeddedResource Include="Data\catalog.json" />

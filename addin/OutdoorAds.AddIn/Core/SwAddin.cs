@@ -45,15 +45,29 @@ namespace OutdoorAds.AddIn.Core
             int idx = grp.AddCommandItem2("BOM & Quote", -1, "BOM & Quote", "BOM & Quote",
                 0, "OnGenerateBom", "", 1,
                 (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
+            grp.AddCommandItem2("License", -1, "License", "License", 0, "OnLicense", "", 2,
+                (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
             grp.HasToolbar = true;
             grp.HasMenu = true;
             grp.Activate();
+        }
+
+        public void OnLicense()
+        {
+            new OutdoorAds.AddIn.Licensing.LicenseForm().ShowDialog();
         }
 
         public void OnGenerateBom()
         {
             try
             {
+                var lic = OutdoorAds.AddIn.Licensing.LicenseManager.Check();
+                if (!lic.IsUsable)
+                {
+                    new OutdoorAds.AddIn.Licensing.LicenseForm().ShowDialog();
+                    lic = OutdoorAds.AddIn.Licensing.LicenseManager.Check();
+                    if (!lic.IsUsable) return;
+                }
                 var bom = new OutdoorAds.AddIn.Bom.BomExtractor(_sw).Extract();
                 var doc = (ModelDoc2)_sw.ActiveDoc;
                 string path = doc.GetPathName();

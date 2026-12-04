@@ -43,7 +43,7 @@
 
                     <TextBlock Text="Ortam &amp; Güncelleme" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
                     <Button Content="Güncellemeleri Kontrol Et" Height="32" Margin="0,0,0,8" Click="OnCheckUpdatesClick"/>
-                    <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.0.0" Foreground="#9CA3AF" FontSize="11" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.1.0" Foreground="#9CA3AF" FontSize="11" TextWrapping="Wrap"/>
                 </StackPanel>
             </TabItem>
         </TabControl>

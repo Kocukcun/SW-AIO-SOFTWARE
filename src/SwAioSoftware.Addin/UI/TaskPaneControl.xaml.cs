@@ -38,7 +38,7 @@ namespace SwAioSoftware.Addin.UI
             var res = await _updateService.CheckForUpdatesAsync();
             UpdateStatusText.Text = res.UpdateAvailable
                 ? $"Yeni sürüm mevcut: v{res.LatestVersion}"
-                : "Eklenti güncel (v1.0.0).";
+                : "Eklenti güncel (v1.1.0).";
         }
     }
 }

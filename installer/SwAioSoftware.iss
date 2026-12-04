@@ -1,6 +1,6 @@
 ; Inno Setup Script for SW-AIO-SOFTWARE (SolidWorks 2023-2026)
 #define MyAppName "SW-AIO-SOFTWARE"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "1.1.0"
 #define MyAppPublisher "Kocukcun"
 
 [Setup]

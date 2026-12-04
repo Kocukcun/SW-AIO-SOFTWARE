@@ -1,68 +1,30 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
-  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" />
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
-    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{A1F3C2D4-6B7E-4F80-9C12-3D4E5F607182}</ProjectGuid>
+    <TargetFramework>net48</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
     <OutputType>Library</OutputType>
     <RootNamespace>OutdoorAds.AddIn</RootNamespace>
     <AssemblyName>OutdoorAds.AddIn</AssemblyName>
-    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
-    <FileAlignment>512</FileAlignment>
-    <RegisterForComInterop>true</RegisterForComInterop>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <LangVersion>7.3</LangVersion>
+    <Version>0.1.0</Version>
+    <Product>OutdoorAds SolidWorks Add-In</Product>
+    <Description>Multibody cost analysis, variance control, drawing templates and production tools for SolidWorks.</Description>
   </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
-    <OutputPath>bin\Debug\</OutputPath>
-    <DebugType>full</DebugType>
-  </PropertyGroup>
-  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
-    <OutputPath>bin\Release\</OutputPath>
-    <DebugType>pdbonly</DebugType>
-    <Optimize>true</Optimize>
-  </PropertyGroup>
-  <ItemGroup>
-    <Reference Include="System" />
-    <Reference Include="System.Core" />
-    <Reference Include="System.Drawing" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="SolidWorks.Interop.sldworks">
-      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll</HintPath>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="SolidWorks.Interop.swconst">
-      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swconst.dll</HintPath>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-    <Reference Include="SolidWorks.Interop.swpublished">
-      <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.swpublished.dll</HintPath>
-      <EmbedInteropTypes>False</EmbedInteropTypes>
-    </Reference>
-  </ItemGroup>
-  <ItemGroup>
-    <Compile Include="Core\Models.cs" />
-    <Compile Include="Core\SwAddin.cs" />
-    <Compile Include="Costing\CatalogStore.cs" />
-    <Compile Include="Costing\CostEngine.cs" />
-    <Compile Include="Bom\BomExtractor.cs" />
-    <Compile Include="Quote\QuoteFormat.cs" />
-    <Compile Include="Quote\ExcelQuoteWriter.cs" />
-    <Compile Include="Quote\PdfQuoteWriter.cs" />
-    <Compile Include="UI\QuoteForm.cs" />
-    <Compile Include="UI\CatalogEditorForm.cs" />
-    <Compile Include="UI\PartNamePickerForm.cs" />
-    <Compile Include="Licensing\MachineId.cs" />
-    <Compile Include="Licensing\PublicKey.cs" />
-    <Compile Include="Licensing\LicenseManager.cs" />
-    <Compile Include="Licensing\LicenseForm.cs" />
-  </ItemGroup>
+
   <ItemGroup>
     <EmbeddedResource Include="Data\catalog.json" />
   </ItemGroup>
+
   <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="SolidWorks.Interop.sldworks" Version="31.5.0" ExcludeAssets="runtime" />
+    <PackageReference Include="SolidWorks.Interop.swconst" Version="31.5.0" ExcludeAssets="runtime" />
+    <PackageReference Include="SolidWorks.Interop.swpublished" Version="31.5.0" ExcludeAssets="runtime" />
     <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
     <PackageReference Include="ClosedXML" Version="0.102.2" />
     <PackageReference Include="PDFsharp" Version="1.50.5147" />
   </ItemGroup>
-  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

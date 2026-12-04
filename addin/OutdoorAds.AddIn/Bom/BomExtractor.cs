@@ -53,7 +53,7 @@ namespace OutdoorAds.AddIn.Bom
                 var dims = new[] { Math.Abs(box[3] - box[0]), Math.Abs(box[4] - box[1]), Math.Abs(box[5] - box[2]) }
                     .Select(x => x * 1000.0).OrderBy(x => x).ToArray(); // metres -> mm, ascending
                 string db;
-                string mat = b.GetMaterialPropertyName2("", out db);
+                string mat = b.GetMaterialPropertyName("", out db);
                 var mp = b.GetMassProperties(1.0) as double[]; // density 1 -> volume (m3) at index 3
                 double vol = (mp != null && mp.Length > 3) ? mp[3] * 1e9 : 0;
                 list.Add(new BomLine

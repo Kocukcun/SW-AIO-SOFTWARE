@@ -80,7 +80,7 @@ namespace OutdoorAds.AddIn.Core
                 var doc = (ModelDoc2)_sw.ActiveDoc;
                 string path = doc.GetPathName();
                 string dir = string.IsNullOrEmpty(path)
-                    ? Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
+                    ? System.Environment.GetFolderPath(System.Environment.SpecialFolder.Desktop)
                     : System.IO.Path.GetDirectoryName(path);
                 var cat = OutdoorAds.AddIn.Costing.CatalogStore.Load();
                 new OutdoorAds.AddIn.UI.QuoteForm(cat, bom, dir).ShowDialog();

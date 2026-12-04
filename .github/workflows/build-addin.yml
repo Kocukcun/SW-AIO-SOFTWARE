@@ -1,0 +1,48 @@
+name: Build OutdoorAds SolidWorks Add-In
+
+on:
+  push:
+    branches: [ main, "feat/**" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore solution
+        run: dotnet restore addin/OutdoorAds.sln
+
+      - name: Build solution (Release x64)
+        run: dotnet build addin/OutdoorAds.sln -c Release --no-restore
+
+      - name: Run unit tests
+        run: dotnet test tests/OutdoorAds.Tests/OutdoorAds.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Package Windows release bundle
+        shell: pwsh
+        run: |
+          $stage = "dist/OutdoorAds-AddIn-win-x64"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "addin/OutdoorAds.AddIn/bin/Release/net48/*" $stage -Recurse -Force
+          Copy-Item "addin/scripts/install.bat" $stage -Force
+          Copy-Item "addin/scripts/uninstall.bat" $stage -Force
+          New-Item -ItemType Directory -Force -Path "$stage/vendor-tools" | Out-Null
+          Copy-Item "tools/LicenseGen/bin/Release/net48/*" "$stage/vendor-tools" -Recurse -Force
+
+      - name: Upload Windows Add-In Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: OutdoorAds-AddIn-win-x64
+          path: dist/OutdoorAds-AddIn-win-x64
+          if-no-files-found: error

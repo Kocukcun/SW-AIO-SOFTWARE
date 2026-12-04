@@ -64,17 +64,15 @@ namespace OutdoorAds.AddIn.UI
         private void ApplyFilter()
         {
             string f = _filter.Text.Trim().ToLowerInvariant();
+            var cm = BindingContext?[_grid.DataSource] as CurrencyManager;
+            cm?.SuspendBinding();
             foreach (DataGridViewRow r in _grid.Rows)
             {
                 var m = r.DataBoundItem as MaterialItem;
                 bool vis = f.Length == 0 || (m != null && ((m.Code ?? "") + " " + (m.Name ?? "") + " " + (m.Category ?? "")).ToLowerInvariant().Contains(f));
-                if (r.Visible != vis)
-                {
-                    _grid.CurrencyManager.SuspendBinding();
-                    r.Visible = vis;
-                    _grid.CurrencyManager.ResumeBinding();
-                }
+                if (r.Visible != vis) r.Visible = vis;
             }
+            cm?.ResumeBinding();
         }
 
         private void Save()

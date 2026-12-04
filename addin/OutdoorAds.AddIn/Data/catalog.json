@@ -1,0 +1,1645 @@
+{
+ "version": 1,
+ "currency_base": "EUR",
+ "notes": "Prices are indicative PLACEHOLDERS in EUR; edit them to match your suppliers.",
+ "rates": {
+  "EUR": 1.0,
+  "USD": 1.08,
+  "TRY": 35.0
+ },
+ "materials": [
+  {
+   "code": "ACP-3",
+   "name": "Aluminium composite panel (ACP/Dibond) 3 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 7.0,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "ACP-4",
+   "name": "Aluminium composite panel (ACP/Dibond) 4 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 8.5,
+   "thicknessMm": 4,
+   "notes": ""
+  },
+  {
+   "code": "ACP-5",
+   "name": "Aluminium composite panel (ACP/Dibond) 5 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 10.5,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "ACP-6",
+   "name": "Aluminium composite panel (ACP/Dibond) 6 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 12.5,
+   "thicknessMm": 6,
+   "notes": ""
+  },
+  {
+   "code": "FOAM-3",
+   "name": "PVC foam board (Forex) 3 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 8.8,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "FOAM-5",
+   "name": "PVC foam board (Forex) 5 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 12.0,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "FOAM-10",
+   "name": "PVC foam board (Forex) 10 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 20.0,
+   "thicknessMm": 10,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-2",
+   "name": "Acrylic PMMA clear 2 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 18,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-3",
+   "name": "Acrylic PMMA clear 3 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 23,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-4",
+   "name": "Acrylic PMMA clear 4 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 28,
+   "thicknessMm": 4,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-5",
+   "name": "Acrylic PMMA clear 5 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 33,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-8",
+   "name": "Acrylic PMMA clear 8 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 48,
+   "thicknessMm": 8,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-10",
+   "name": "Acrylic PMMA clear 10 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 58,
+   "thicknessMm": 10,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-OPAL-3",
+   "name": "Acrylic PMMA opal (light box face) 3 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 28,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "PMMA-OPAL-5",
+   "name": "Acrylic PMMA opal (light box face) 5 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 40,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "PC-3",
+   "name": "Polycarbonate sheet 3 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 31,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "PC-5",
+   "name": "Polycarbonate sheet 5 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 45,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "PC-8",
+   "name": "Polycarbonate sheet 8 mm",
+   "category": "Plastic",
+   "unit": "SheetM2",
+   "priceEur": 66,
+   "thicknessMm": 8,
+   "notes": ""
+  },
+  {
+   "code": "ST-1",
+   "name": "Steel sheet DKP/HRP 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 10,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "ST-1.5",
+   "name": "Steel sheet DKP/HRP 1.5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 13.5,
+   "thicknessMm": 1.5,
+   "notes": ""
+  },
+  {
+   "code": "ST-2",
+   "name": "Steel sheet DKP/HRP 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 17,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "ST-3",
+   "name": "Steel sheet DKP/HRP 3 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 24,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "ST-4",
+   "name": "Steel sheet DKP/HRP 4 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 31,
+   "thicknessMm": 4,
+   "notes": ""
+  },
+  {
+   "code": "ST-5",
+   "name": "Steel sheet DKP/HRP 5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 38,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "ST-6",
+   "name": "Steel sheet DKP/HRP 6 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 45,
+   "thicknessMm": 6,
+   "notes": ""
+  },
+  {
+   "code": "ST-8",
+   "name": "Steel sheet DKP/HRP 8 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 59,
+   "thicknessMm": 8,
+   "notes": ""
+  },
+  {
+   "code": "ST-10",
+   "name": "Steel sheet DKP/HRP 10 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 73,
+   "thicknessMm": 10,
+   "notes": ""
+  },
+  {
+   "code": "GALV-1",
+   "name": "Galvanized sheet 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 12,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "GALV-1.5",
+   "name": "Galvanized sheet 1.5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 16.0,
+   "thicknessMm": 1.5,
+   "notes": ""
+  },
+  {
+   "code": "GALV-2",
+   "name": "Galvanized sheet 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 20,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "GALV-3",
+   "name": "Galvanized sheet 3 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 28,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "GALV-4",
+   "name": "Galvanized sheet 4 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 36,
+   "thicknessMm": 4,
+   "notes": ""
+  },
+  {
+   "code": "GALV-5",
+   "name": "Galvanized sheet 5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 44,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "AL-1",
+   "name": "Aluminium sheet 5754/1050 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 15,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "AL-1.5",
+   "name": "Aluminium sheet 5754/1050 1.5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 20.0,
+   "thicknessMm": 1.5,
+   "notes": ""
+  },
+  {
+   "code": "AL-2",
+   "name": "Aluminium sheet 5754/1050 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 25,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "AL-3",
+   "name": "Aluminium sheet 5754/1050 3 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 35,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "AL-4",
+   "name": "Aluminium sheet 5754/1050 4 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 45,
+   "thicknessMm": 4,
+   "notes": ""
+  },
+  {
+   "code": "AL-5",
+   "name": "Aluminium sheet 5754/1050 5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 55,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "AL-8",
+   "name": "Aluminium sheet 5754/1050 8 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 85,
+   "thicknessMm": 8,
+   "notes": ""
+  },
+  {
+   "code": "SS304-1",
+   "name": "Stainless steel 304 sheet 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 35,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "SS304-1.5",
+   "name": "Stainless steel 304 sheet 1.5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 47.5,
+   "thicknessMm": 1.5,
+   "notes": ""
+  },
+  {
+   "code": "SS304-2",
+   "name": "Stainless steel 304 sheet 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 60,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "SS304-3",
+   "name": "Stainless steel 304 sheet 3 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 85,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "BRASS-1",
+   "name": "Brass sheet 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 60,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "BRASS-1.5",
+   "name": "Brass sheet 1.5 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 90.0,
+   "thicknessMm": 1.5,
+   "notes": ""
+  },
+  {
+   "code": "BRASS-2",
+   "name": "Brass sheet 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 120,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "CORTEN-1",
+   "name": "Corten steel sheet 1 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 17,
+   "thicknessMm": 1,
+   "notes": ""
+  },
+  {
+   "code": "CORTEN-2",
+   "name": "Corten steel sheet 2 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 29,
+   "thicknessMm": 2,
+   "notes": ""
+  },
+  {
+   "code": "CORTEN-3",
+   "name": "Corten steel sheet 3 mm",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 41,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "MDF-12",
+   "name": "MDF 12 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 10.8,
+   "thicknessMm": 12,
+   "notes": ""
+  },
+  {
+   "code": "MDF-18",
+   "name": "MDF 18 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 16.2,
+   "thicknessMm": 18,
+   "notes": ""
+  },
+  {
+   "code": "MDF-30",
+   "name": "MDF 30 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 27.0,
+   "thicknessMm": 30,
+   "notes": ""
+  },
+  {
+   "code": "MDFLAM-12",
+   "name": "Melamine-faced MDF/chipboard 12 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 14.0,
+   "thicknessMm": 12,
+   "notes": ""
+  },
+  {
+   "code": "MDFLAM-18",
+   "name": "Melamine-faced MDF/chipboard 18 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 20.0,
+   "thicknessMm": 18,
+   "notes": ""
+  },
+  {
+   "code": "PLY-9",
+   "name": "Plywood (marine) 9 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 11.700000000000001,
+   "thicknessMm": 9,
+   "notes": ""
+  },
+  {
+   "code": "PLY-12",
+   "name": "Plywood (marine) 12 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 15.600000000000001,
+   "thicknessMm": 12,
+   "notes": ""
+  },
+  {
+   "code": "PLY-18",
+   "name": "Plywood (marine) 18 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 23.400000000000002,
+   "thicknessMm": 18,
+   "notes": ""
+  },
+  {
+   "code": "PLY-21",
+   "name": "Plywood (marine) 21 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 27.3,
+   "thicknessMm": 21,
+   "notes": ""
+  },
+  {
+   "code": "SOLID-8",
+   "name": "Solid wood panel 8 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 17.6,
+   "thicknessMm": 8,
+   "notes": ""
+  },
+  {
+   "code": "SOLID-18",
+   "name": "Solid wood panel 18 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 39.6,
+   "thicknessMm": 18,
+   "notes": ""
+  },
+  {
+   "code": "SOLID-30",
+   "name": "Solid wood panel 30 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 66.0,
+   "thicknessMm": 30,
+   "notes": ""
+  },
+  {
+   "code": "SOLID-40",
+   "name": "Solid wood panel 40 mm",
+   "category": "Wood",
+   "unit": "SheetM2",
+   "priceEur": 88.0,
+   "thicknessMm": 40,
+   "notes": ""
+  },
+  {
+   "code": "HPL-3",
+   "name": "HPL / compact laminate 3 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 18,
+   "thicknessMm": 3,
+   "notes": ""
+  },
+  {
+   "code": "HPL-5",
+   "name": "HPL / compact laminate 5 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 30,
+   "thicknessMm": 5,
+   "notes": ""
+  },
+  {
+   "code": "HPL-10",
+   "name": "HPL / compact laminate 10 mm",
+   "category": "Panel",
+   "unit": "SheetM2",
+   "priceEur": 60,
+   "thicknessMm": 10,
+   "notes": ""
+  },
+  {
+   "code": "MESH-EXP",
+   "name": "Expanded metal mesh",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 25,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "MESH-PERF",
+   "name": "Perforated sheet",
+   "category": "Metal",
+   "unit": "SheetM2",
+   "priceEur": 30,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-20x20x2",
+   "name": "Steel box profile 20x20x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 4.6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-30x30x2",
+   "name": "Steel box profile 30x30x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 5.4,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-40x40x2",
+   "name": "Steel box profile 40x40x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 6.2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-50x50x2",
+   "name": "Steel box profile 50x50x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 7.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-60x40x2",
+   "name": "Steel box profile 60x40x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 7.8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-80x40x2",
+   "name": "Steel box profile 80x40x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 9.4,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-100x50x3",
+   "name": "Steel box profile 100x50x3",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 11.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-ST-100x100x3",
+   "name": "Steel box profile 100x100x3",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 11.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-AL-20x20x2",
+   "name": "Aluminium box profile 20x20x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 9.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-AL-30x30x2",
+   "name": "Aluminium box profile 30x30x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 10.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-AL-40x40x2",
+   "name": "Aluminium box profile 40x40x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 12.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOX-AL-50x50x2",
+   "name": "Aluminium box profile 50x50x2",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 13.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "FLAT-25x3",
+   "name": "Steel flat bar 25x3",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 3.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "FLAT-30x3",
+   "name": "Steel flat bar 30x3",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 3.3,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "FLAT-40x4",
+   "name": "Steel flat bar 40x4",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 3.9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ANGLE-25x25x3",
+   "name": "Steel angle 25x25x3",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 3.75,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ANGLE-40x40x4",
+   "name": "Steel angle 40x40x4",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 4.800000000000001,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-60",
+   "name": "Steel pipe \u00d860",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 7.199999999999999,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-76",
+   "name": "Steel pipe \u00d876",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 9.12,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-89",
+   "name": "Steel pipe \u00d889",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 10.68,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-114",
+   "name": "Steel pipe \u00d8114",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 13.68,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-139",
+   "name": "Steel pipe \u00d8139",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 16.68,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-168",
+   "name": "Steel pipe \u00d8168",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 20.16,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PIPE-219",
+   "name": "Steel pipe \u00d8219",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 26.279999999999998,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ROD-6",
+   "name": "Steel round bar \u00d86",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 1.2000000000000002,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ROD-8",
+   "name": "Steel round bar \u00d88",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 1.6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ROD-10",
+   "name": "Steel round bar \u00d810",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 2.0,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ROD-12",
+   "name": "Steel round bar \u00d812",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 2.4000000000000004,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "IPE-120",
+   "name": "IPE 120 beam",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 12,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "HEA-100",
+   "name": "HEA 100 beam",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 18,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TRIM-AL-U",
+   "name": "Aluminium U trim / edge profile",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 3,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TRIM-AL-L",
+   "name": "Aluminium L trim / edge profile",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 2.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LB-FRAME-SLIM",
+   "name": "Slim light box frame profile (backlit)",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 7,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LB-FRAME-DBL",
+   "name": "Double-sided light box frame profile",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TENSION-FRAME",
+   "name": "Textile tension (SEG) frame profile",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CHL-RETURN-AL",
+   "name": "Channel letter return coil (aluminium)",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 4,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CHL-RETURN-TRIM",
+   "name": "Trimcap for channel letters",
+   "category": "Profile",
+   "unit": "LengthM",
+   "priceEur": 1.2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LED-MOD-3",
+   "name": "LED module (3-chip, 12 V)",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 0.35,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LED-MOD-6",
+   "name": "LED module (6-chip, 12 V)",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 0.6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LED-STRIP-2835",
+   "name": "LED strip 2835 (per metre)",
+   "category": "Lighting",
+   "unit": "LengthM",
+   "priceEur": 4,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LED-NEON-FLEX",
+   "name": "LED neon flex (per metre)",
+   "category": "Lighting",
+   "unit": "LengthM",
+   "priceEur": 9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PSU-12V-60",
+   "name": "Power supply 12 V 60 W",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 12,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PSU-12V-150",
+   "name": "Power supply 12 V 150 W",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 20,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PSU-12V-300",
+   "name": "Power supply 12 V 300 W",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 32,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PSU-24V-200",
+   "name": "Power supply 24 V 200 W",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 28,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TUBE-T8-120",
+   "name": "LED tube T8 120 cm",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "FLOOD-50",
+   "name": "LED floodlight 50 W (billboard)",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 25,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CTRL-RGB",
+   "name": "RGB / DMX controller",
+   "category": "Lighting",
+   "unit": "Piece",
+   "priceEur": 30,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CABLE-2x1",
+   "name": "Cable 2x1 mm\u00b2",
+   "category": "Electrical",
+   "unit": "LengthM",
+   "priceEur": 0.6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SWITCH-PHOTO",
+   "name": "Photocell / timer",
+   "category": "Electrical",
+   "unit": "Piece",
+   "priceEur": 8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CONN-WATERPROOF",
+   "name": "Waterproof connector",
+   "category": "Electrical",
+   "unit": "Piece",
+   "priceEur": 0.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "VINYL-CAST",
+   "name": "Cast vinyl film",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "VINYL-CAL",
+   "name": "Calendered vinyl film",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 3,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "VINYL-REFL",
+   "name": "Reflective film",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "VINYL-TRANS",
+   "name": "Translucent backlit film",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 7,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "VINYL-PLOT",
+   "name": "Plotter-cut vinyl (colours)",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BANNER-FLEX",
+   "name": "Frontlit flex banner 440 g",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 2.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BANNER-BACKLIT",
+   "name": "Backlit flex banner",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 3.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "MESH-BANNER",
+   "name": "Mesh banner",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 2.5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TEXTILE-SEG",
+   "name": "SEG tension fabric (silicone edge)",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PRINT-UV",
+   "name": "Direct UV print on rigid board",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 12,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAMINATE",
+   "name": "Protective lamination",
+   "category": "Print",
+   "unit": "SheetM2",
+   "priceEur": 2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PAINT-PU",
+   "name": "Polyurethane paint (per m\u00b2)",
+   "category": "Finish",
+   "unit": "SheetM2",
+   "priceEur": 6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PAINT-POWDER",
+   "name": "Powder coating (per m\u00b2)",
+   "category": "Finish",
+   "unit": "SheetM2",
+   "priceEur": 8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "GALVANIZING",
+   "name": "Hot-dip galvanizing (per kg)",
+   "category": "Finish",
+   "unit": "Kg",
+   "priceEur": 0.9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "PRIMER",
+   "name": "Primer / filler (per m\u00b2)",
+   "category": "Finish",
+   "unit": "SheetM2",
+   "priceEur": 3,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "GOLD-LEAF",
+   "name": "Gold leaf / gilding (per m\u00b2)",
+   "category": "Finish",
+   "unit": "SheetM2",
+   "priceEur": 120,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CONCRETE-C25",
+   "name": "Concrete C25 (foundation)",
+   "category": "Civil",
+   "unit": "Piece",
+   "priceEur": 110,
+   "thicknessMm": null,
+   "notes": "per m\u00b3; use Piece for quantity in m\u00b3"
+  },
+  {
+   "code": "ANCHOR-M12",
+   "name": "Anchor bolt M12",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.9,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "ANCHOR-M16",
+   "name": "Anchor bolt M16",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 1.6,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BASEPLATE",
+   "name": "Base plate (steel, fabricated)",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOLT-M4",
+   "name": "Bolt/screw M4 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.13,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOLT-M5",
+   "name": "Bolt/screw M5 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.15000000000000002,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOLT-M6",
+   "name": "Bolt/screw M6 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.16999999999999998,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOLT-M8",
+   "name": "Bolt/screw M8 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.21000000000000002,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "BOLT-M10",
+   "name": "Bolt/screw M10 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.25,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "NUT-M4",
+   "name": "Nut M4 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.03,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "NUT-M5",
+   "name": "Nut M5 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.03,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "NUT-M6",
+   "name": "Nut M6 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.03,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "NUT-M8",
+   "name": "Nut M8 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.03,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "NUT-M10",
+   "name": "Nut M10 stainless",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.03,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "RIVET-4",
+   "name": "Aluminium rivet \u00d84",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.02,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "STUD-M6",
+   "name": "Stud bolt M6 (letter mounting)",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.15,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SPACER-ALU",
+   "name": "Aluminium spacer / standoff",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 0.8,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "HINGE-LB",
+   "name": "Light box hinge/latch",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TAPE-3M",
+   "name": "3M VHB double-sided tape (per m)",
+   "category": "Hardware",
+   "unit": "LengthM",
+   "priceEur": 1.2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SILICONE",
+   "name": "Silicone / MS polymer sealant (per tube)",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 4,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "GLUE-ACRYL",
+   "name": "Acrylic solvent glue (per tube)",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 5,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "CHAIN",
+   "name": "Suspension chain/cable",
+   "category": "Hardware",
+   "unit": "LengthM",
+   "priceEur": 2,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "TURNBUCKLE",
+   "name": "Turnbuckle",
+   "category": "Hardware",
+   "unit": "Piece",
+   "priceEur": 3,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-CUT-LASER",
+   "name": "Laser cutting (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 60,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-CUT-CNC",
+   "name": "CNC router cutting (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 35,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-CUT-PLASMA",
+   "name": "Plasma / waterjet cutting (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 50,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-BEND",
+   "name": "Bending / folding (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 30,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-WELD",
+   "name": "Welding (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 25,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-PAINT",
+   "name": "Painting (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 22,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-ASSEMBLY",
+   "name": "Assembly / LED mounting (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 18,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-PRINT",
+   "name": "Printing / lamination (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 20,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-DESIGN",
+   "name": "Design / engineering (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 30,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "LAB-INSTALL",
+   "name": "On-site installation (per hour)",
+   "category": "Labor",
+   "unit": "Hour",
+   "priceEur": 25,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SVC-CRANE",
+   "name": "Crane / lift truck (per hour)",
+   "category": "Service",
+   "unit": "Hour",
+   "priceEur": 60,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SVC-TRANSPORT",
+   "name": "Transport (per trip)",
+   "category": "Service",
+   "unit": "Piece",
+   "priceEur": 80,
+   "thicknessMm": null,
+   "notes": ""
+  },
+  {
+   "code": "SVC-PERMIT",
+   "name": "Permit / municipality fee",
+   "category": "Service",
+   "unit": "Piece",
+   "priceEur": 100,
+   "thicknessMm": null,
+   "notes": ""
+  }
+ ],
+ "partNameArchive": [
+  {
+   "family": "Channel letter",
+   "names": [
+    "Front face",
+    "Return (side wall)",
+    "Back plate",
+    "Trimcap",
+    "Mounting stud",
+    "LED module row",
+    "Power supply box"
+   ]
+  },
+  {
+   "family": "Light box",
+   "names": [
+    "Front face (print)",
+    "Frame profile",
+    "Back sheet",
+    "Diffuser",
+    "Hinged door",
+    "LED bar",
+    "Inner reflector"
+   ]
+  },
+  {
+   "family": "Totem / pylon",
+   "names": [
+    "Main column",
+    "Skin panel",
+    "Base plate",
+    "Inner frame",
+    "Cap",
+    "Anchor set",
+    "Cable duct"
+   ]
+  },
+  {
+   "family": "Billboard",
+   "names": [
+    "Face panel",
+    "Main post",
+    "Brace",
+    "Catwalk",
+    "Billboard frame",
+    "Floodlight arm",
+    "Foundation"
+   ]
+  },
+  {
+   "family": "Fascia / wall sign",
+   "names": [
+    "ACP panel",
+    "Sub-frame",
+    "Corner profile",
+    "Edge trim",
+    "Mounting bracket",
+    "Spacer",
+    "Cover cap"
+   ]
+  },
+  {
+   "family": "Flag / banner",
+   "names": [
+    "Pole",
+    "Bracket",
+    "Banner sleeve",
+    "Base",
+    "Tension rope"
+   ]
+  },
+  {
+   "family": "Neon / LED neon",
+   "names": [
+    "Backer plate",
+    "Neon flex",
+    "Clip",
+    "Transformer",
+    "Mounting stud"
+   ]
+  },
+  {
+   "family": "Fabrication",
+   "names": [
+    "Panel",
+    "Profile",
+    "Bracket",
+    "Plate",
+    "Gusset",
+    "Cover",
+    "Flange"
+   ]
+  }
+ ]
+}

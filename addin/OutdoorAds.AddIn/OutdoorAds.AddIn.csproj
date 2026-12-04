@@ -24,6 +24,7 @@
   <ItemGroup>
     <Reference Include="System" />
     <Reference Include="System.Core" />
+    <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="SolidWorks.Interop.sldworks">
       <HintPath>C:\Program Files\SOLIDWORKS Corp\SOLIDWORKS\api\redist\SolidWorks.Interop.sldworks.dll</HintPath>
@@ -39,7 +40,23 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Core\Models.cs" />
     <Compile Include="Core\SwAddin.cs" />
+    <Compile Include="Costing\CatalogStore.cs" />
+    <Compile Include="Costing\CostEngine.cs" />
+    <Compile Include="Bom\BomExtractor.cs" />
+    <Compile Include="Quote\QuoteFormat.cs" />
+    <Compile Include="Quote\ExcelQuoteWriter.cs" />
+    <Compile Include="Quote\PdfQuoteWriter.cs" />
+    <Compile Include="UI\QuoteForm.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Data\catalog.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="ClosedXML" Version="0.102.2" />
+    <PackageReference Include="PDFsharp" Version="1.50.5147" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

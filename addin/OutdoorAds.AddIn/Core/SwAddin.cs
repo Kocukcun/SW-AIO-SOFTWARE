@@ -42,8 +42,8 @@ namespace OutdoorAds.AddIn.Core
         {
             int err = 0;
             ICommandGroup grp = _cmdMgr.CreateCommandGroup2(1, AddinTitle, AddinDescription, "", -1, true, ref err);
-            int idx = grp.AddCommandItem2("Generate BOM", -1, "Generate BOM", "Generate BOM",
-                0, nameof(OnGenerateBom), "", 1,
+            int idx = grp.AddCommandItem2("BOM & Quote", -1, "BOM & Quote", "BOM & Quote",
+                0, "OnGenerateBom", "", 1,
                 (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
             grp.HasToolbar = true;
             grp.HasMenu = true;
@@ -52,7 +52,21 @@ namespace OutdoorAds.AddIn.Core
 
         public void OnGenerateBom()
         {
-            _sw.SendMsgToUser("BOM module is not implemented yet.");
+            try
+            {
+                var bom = new OutdoorAds.AddIn.Bom.BomExtractor(_sw).Extract();
+                var doc = (ModelDoc2)_sw.ActiveDoc;
+                string path = doc.GetPathName();
+                string dir = string.IsNullOrEmpty(path)
+                    ? Environment.GetFolderPath(Environment.SpecialFolder.Desktop)
+                    : System.IO.Path.GetDirectoryName(path);
+                var cat = OutdoorAds.AddIn.Costing.CatalogStore.Load();
+                new OutdoorAds.AddIn.UI.QuoteForm(cat, bom, dir).ShowDialog();
+            }
+            catch (Exception ex)
+            {
+                _sw.SendMsgToUser("Outdoor Ads error: " + ex.Message);
+            }
         }
 
         [ComRegisterFunction]

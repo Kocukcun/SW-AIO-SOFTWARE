@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SW-AIO — Antet Oluşturma Sihirbazı"
-        Height="510" Width="440"
+        Height="610" Width="460"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Background="#1E1E24" Foreground="#F3F4F6">
@@ -15,74 +15,93 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="Antet Oluşturma Sihirbazı" FontSize="16" FontWeight="Bold" Foreground="#60A5FA"/>
-            <TextBlock Text="NÖ_A3 / NÖ_A4 şablonları, sayfa formatı ve özel özellikler" FontSize="11" Foreground="#9CA3AF"/>
+            <TextBlock Text="A3 / A4 anteti sıfırdan çizer, özel özellikleri bağlar ve şablon olarak kaydeder" FontSize="11" Foreground="#9CA3AF"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1">
-            <TextBlock Text="Kağıt Boyutu" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-            <ComboBox x:Name="PaperSizeBox" SelectedIndex="0" Margin="0,0,0,10">
-                <ComboBoxItem Content="A3 (NÖ_A3)"/>
-                <ComboBoxItem Content="A4 (NÖ_A4)"/>
-            </ComboBox>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="2*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Kağıt Boyutu" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <ComboBox x:Name="PaperSizeBox" SelectedIndex="0">
+                            <ComboBoxItem Content="A3 (420x297)"/>
+                            <ComboBoxItem Content="A4 (297x210)"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Firma Adı" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="CompanyNameBox" Padding="5" Text="NÖ TASARIM"/>
+                    </StackPanel>
+                </Grid>
 
-            <CheckBox x:Name="ApplySheetFormatCheck" Content="Teknik resimde sayfa formatını (.slddrt) uygula / yenile" IsChecked="True" Foreground="#D1D5DB" Margin="0,0,0,10"/>
+                <TextBlock Text="Logo Dosyası (PNG / JPG)" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="LogoPathBox" Grid.Column="0" Padding="5"/>
+                    <Button Grid.Column="2" Content="Gözat..." Width="75" Click="OnBrowseLogoClick"/>
+                </Grid>
 
-            <TextBlock Text="Parça / Proje Adı" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-            <TextBox x:Name="PartNameBox" Margin="0,0,0,8" Padding="5"/>
+                <TextBlock Text="Parça / Proje Adı" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                <TextBox x:Name="PartNameBox" Margin="0,0,0,8" Padding="5"/>
 
-            <TextBlock Text="Malzeme" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-            <TextBox x:Name="MaterialBox" Margin="0,0,0,8" Padding="5"/>
+                <TextBlock Text="Malzeme" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                <TextBox x:Name="MaterialBox" Margin="0,0,0,8" Padding="5"/>
 
-            <Grid Margin="0,0,0,8">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="Çizen" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-                    <TextBox x:Name="DrawnByBox" Padding="5"/>
-                </StackPanel>
-                <StackPanel Grid.Column="2">
-                    <TextBlock Text="Kontrol Eden" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-                    <TextBox x:Name="CheckedByBox" Padding="5"/>
-                </StackPanel>
-            </Grid>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Çizen" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="DrawnByBox" Padding="5"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Kontrol Eden" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="CheckedByBox" Padding="5"/>
+                    </StackPanel>
+                </Grid>
 
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="2*"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="10"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0">
-                    <TextBlock Text="Resim No" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-                    <TextBox x:Name="DrawingNumberBox" Padding="5"/>
-                </StackPanel>
-                <StackPanel Grid.Column="2">
-                    <TextBlock Text="Revizyon" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-                    <TextBox x:Name="RevisionBox" Text="00" Padding="5"/>
-                </StackPanel>
-                <StackPanel Grid.Column="4">
-                    <TextBlock Text="Ölçek" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-                    <TextBox x:Name="ScaleBox" Text="1:1" Padding="5"/>
-                </StackPanel>
-            </Grid>
-        </StackPanel>
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Resim No" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="DrawingNumberBox" Padding="5"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Revizyon" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="RevisionBox" Text="00" Padding="5"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Ölçek" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+                        <TextBox x:Name="ScaleBox" Text="1:1" Padding="5"/>
+                    </StackPanel>
+                </Grid>
 
-        <Grid Grid.Row="2" Margin="0,14,0,0">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"/>
-                <ColumnDefinition Width="*"/>
-                <ColumnDefinition Width="Auto"/>
-            </Grid.ColumnDefinitions>
-            <Button Grid.Column="0" Content="Yeni Teknik Resim Aç" Width="145" Height="32" Click="OnNewDrawingClick"/>
-            <StackPanel Grid.Column="2" Orientation="Horizontal">
-                <Button Content="İptal" Width="75" Height="32" Margin="0,0,8,0" Click="OnCancelClick"/>
-                <Button Content="Antete Uygula" Width="125" Height="32" Background="#2563EB" Foreground="White" FontWeight="SemiBold" Click="OnApplyClick"/>
+                <CheckBox x:Name="SaveTemplatesCheck" Content="Şablon olarak da kaydet (.slddrt + .DRWDOT)" IsChecked="False" Foreground="#D1D5DB" Margin="0,0,0,6"/>
+                <TextBox x:Name="TemplateNameBox" Padding="5" Text="NÖ_Ozel_A3" Margin="0,0,0,4"/>
             </StackPanel>
-        </Grid>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+            <Button Content="İptal" Width="80" Height="32" Margin="0,0,8,0" Click="OnCancelClick"/>
+            <Button Content="Sıfırdan Antet Oluştur" Width="170" Height="32" Background="#2563EB" Foreground="White" FontWeight="SemiBold" Click="OnGenerateClick"/>
+        </StackPanel>
     </Grid>
 </Window>

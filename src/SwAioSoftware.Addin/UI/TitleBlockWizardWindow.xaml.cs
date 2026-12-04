@@ -1,5 +1,6 @@
 using System.Windows;
 using System.Windows.Controls;
+using Microsoft.Win32;
 using SolidWorks.Interop.sldworks;
 using SolidWorks.Interop.swconst;
 using SwAioSoftware.Addin.Services;
@@ -18,6 +19,8 @@ namespace SwAioSoftware.Addin.UI
             _service = new TitleBlockService(swApp);
 
             var existing = _service.ReadExistingProperties();
+            CompanyNameBox.Text = existing.CompanyName;
+            LogoPathBox.Text = existing.LogoPath;
             PartNameBox.Text = existing.PartName;
             MaterialBox.Text = existing.Material;
             DrawnByBox.Text = existing.DrawnBy;
@@ -32,22 +35,25 @@ namespace SwAioSoftware.Addin.UI
 
         private void OnCancelClick(object sender, RoutedEventArgs e) => Close();
 
-        private void OnNewDrawingClick(object sender, RoutedEventArgs e)
+        private void OnBrowseLogoClick(object sender, RoutedEventArgs e)
         {
-            if (!_service.CreateNewDrawingFromTemplate(SelectedPaperSize))
+            var dlg = new OpenFileDialog
             {
-                _swApp.SendMsgToUser2(
-                    $"{SelectedPaperSize} şablon dosyası (NÖ_{SelectedPaperSize}.DRWDOT) bulunamadı.",
-                    (int)swMessageBoxIcon_e.swMbWarning,
-                    (int)swMessageBoxBtn_e.swMbOk);
+                Filter = "Görsel Dosyaları (*.png;*.jpg;*.jpeg)|*.png;*.jpg;*.jpeg"
+            };
+            if (dlg.ShowDialog() == true)
+            {
+                LogoPathBox.Text = dlg.FileName;
             }
         }
 
-        private void OnApplyClick(object sender, RoutedEventArgs e)
+        private void OnGenerateClick(object sender, RoutedEventArgs e)
         {
             var meta = new TitleBlockMetadata
             {
                 PaperSize = SelectedPaperSize,
+                CompanyName = CompanyNameBox.Text,
+                LogoPath = LogoPathBox.Text,
                 PartName = PartNameBox.Text,
                 Material = MaterialBox.Text,
                 DrawnBy = DrawnByBox.Text,
@@ -55,23 +61,18 @@ namespace SwAioSoftware.Addin.UI
                 DrawingNumber = DrawingNumberBox.Text,
                 Revision = RevisionBox.Text,
                 Scale = ScaleBox.Text,
-                ApplySheetFormat = ApplySheetFormatCheck.IsChecked == true
+                SaveAsTemplateFiles = SaveTemplatesCheck.IsChecked == true,
+                OutputTemplateBaseName = TemplateNameBox.Text
             };
 
-            if (_service.ApplyToActiveDocument(meta))
+            if (_service.GenerateTitleBlockFromScratch(meta, out string msg))
             {
-                _swApp.SendMsgToUser2(
-                    "Antet ve özel özellikler aktif belgeye uygulandı.",
-                    (int)swMessageBoxIcon_e.swMbInformation,
-                    (int)swMessageBoxBtn_e.swMbOk);
+                _swApp.SendMsgToUser2(msg, (int)swMessageBoxIcon_e.swMbInformation, (int)swMessageBoxBtn_e.swMbOk);
                 Close();
             }
             else
             {
-                _swApp.SendMsgToUser2(
-                    "Aktif bir SolidWorks belgesi bulunamadı.",
-                    (int)swMessageBoxIcon_e.swMbWarning,
-                    (int)swMessageBoxBtn_e.swMbOk);
+                _swApp.SendMsgToUser2(msg, (int)swMessageBoxIcon_e.swMbWarning, (int)swMessageBoxBtn_e.swMbOk);
             }
         }
     }

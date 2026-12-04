@@ -15,3 +15,9 @@ obj/
 # OS files
 .DS_Store
 Thumbs.db
+
+# .NET
+bin/
+obj/
+.vs/
+*.user

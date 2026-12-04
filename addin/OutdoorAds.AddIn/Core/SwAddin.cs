@@ -1,0 +1,76 @@
+using System;
+using System.Runtime.InteropServices;
+using Microsoft.Win32;
+using SolidWorks.Interop.sldworks;
+using SolidWorks.Interop.swpublished;
+using SolidWorks.Interop.swconst;
+
+namespace OutdoorAds.AddIn.Core
+{
+    [Guid("5B0C7E2A-3D41-4C8E-9A57-1F6B2D8E4A10")]
+    [ComVisible(true)]
+    public class SwAddin : ISwAddin
+    {
+        private const string AddinTitle = "Outdoor Ads";
+        private const string AddinDescription = "BOM, costing and quotation for outdoor advertising.";
+
+        private ISldWorks _sw;
+        private int _cookie;
+        private ICommandManager _cmdMgr;
+
+        public bool ConnectToSW(object thisSw, int cookie)
+        {
+            _sw = (ISldWorks)thisSw;
+            _cookie = cookie;
+            _sw.SetAddinCallbackInfo2(0, this, _cookie);
+            _cmdMgr = _sw.GetCommandManager(_cookie);
+            BuildCommands();
+            return true;
+        }
+
+        public bool DisconnectFromSW()
+        {
+            _cmdMgr?.RemoveCommandGroup2(1, true);
+            _cmdMgr = null;
+            _sw = null;
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+            return true;
+        }
+
+        private void BuildCommands()
+        {
+            int err = 0;
+            ICommandGroup grp = _cmdMgr.CreateCommandGroup2(1, AddinTitle, AddinDescription, "", -1, true, ref err);
+            int idx = grp.AddCommandItem2("Generate BOM", -1, "Generate BOM", "Generate BOM",
+                0, nameof(OnGenerateBom), "", 1,
+                (int)swCommandItemType_e.swMenuItem | (int)swCommandItemType_e.swToolbarItem);
+            grp.HasToolbar = true;
+            grp.HasMenu = true;
+            grp.Activate();
+        }
+
+        public void OnGenerateBom()
+        {
+            _sw.SendMsgToUser("BOM module is not implemented yet.");
+        }
+
+        [ComRegisterFunction]
+        public static void RegisterFunction(Type t)
+        {
+            string key = "SOFTWARE\\SolidWorks\\Addins\\{" + t.GUID.ToString() + "}";
+            using (var k = Registry.LocalMachine.CreateSubKey(key))
+            {
+                k.SetValue(null, 1);
+                k.SetValue("Title", AddinTitle);
+                k.SetValue("Description", AddinDescription);
+            }
+        }
+
+        [ComUnregisterFunction]
+        public static void UnregisterFunction(Type t)
+        {
+            Registry.LocalMachine.DeleteSubKey("SOFTWARE\\SolidWorks\\Addins\\{" + t.GUID.ToString() + "}", false);
+        }
+    }
+}

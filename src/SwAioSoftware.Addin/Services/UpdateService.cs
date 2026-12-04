@@ -1,11 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Reflection;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
 namespace SwAioSoftware.Addin.Services
@@ -24,29 +24,6 @@ namespace SwAioSoftware.Addin.Services
     {
         private const string LatestReleaseApi = "https://api.github.com/repos/Kocukcun/SW-AIO-SOFTWARE/releases/latest";
 
-        public static string LoadGitHubToken()
-        {
-            string path = AiRenderService.GetConfigPath();
-            if (!File.Exists(path)) return string.Empty;
-            try
-            {
-                var obj = JObject.Parse(File.ReadAllText(path));
-                return obj["GitHubToken"]?.ToString() ?? string.Empty;
-            }
-            catch
-            {
-                return string.Empty;
-            }
-        }
-
-        public static void SaveGitHubToken(string token)
-        {
-            string path = AiRenderService.GetConfigPath();
-            var obj = File.Exists(path) ? JObject.Parse(File.ReadAllText(path)) : new JObject();
-            obj["GitHubToken"] = token.Trim();
-            File.WriteAllText(path, obj.ToString(Formatting.Indented));
-        }
-
         public async Task<UpdateCheckResult> CheckForUpdatesAsync()
         {
             using var client = CreateClient();
@@ -59,9 +36,7 @@ namespace SwAioSoftware.Addin.Services
                     return new UpdateCheckResult
                     {
                         UpdateAvailable = false,
-                        ErrorMessage = (int)resp.StatusCode == 404
-                            ? "Sürüm bulunamadı (Private repo için Ayarlar'a GitHub Token girin)."
-                            : $"Kontrol hatası: HTTP {(int)resp.StatusCode}"
+                        ErrorMessage = $"Güncelleme kontrolü başarısız (HTTP {(int)resp.StatusCode})."
                     };
                 }
 
@@ -146,18 +121,11 @@ namespace SwAioSoftware.Addin.Services
 
         private static HttpClient CreateClient()
         {
-            System.Net.ServicePointManager.SecurityProtocol |=
-                System.Net.SecurityProtocolType.Tls12 | (System.Net.SecurityProtocolType)12288;
+            ServicePointManager.SecurityProtocol |=
+                SecurityProtocolType.Tls12 | (SecurityProtocolType)12288;
 
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(60) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd("SW-AIO-SOFTWARE-Updater");
-
-            string token = LoadGitHubToken();
-            if (!string.IsNullOrWhiteSpace(token))
-            {
-                client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-            }
-
             return client;
         }
     }

@@ -18,7 +18,6 @@ namespace SwAioSoftware.Addin.UI
             _swApp = swApp;
             RenderView.Initialize(swApp);
             ApiKeyBox.Password = AiRenderService.LoadApiKey();
-            GitHubTokenBox.Password = UpdateService.LoadGitHubToken();
         }
 
         private void OnDxfClick(object sender, RoutedEventArgs e) => DxfExportCommand.Execute(_swApp);
@@ -31,13 +30,7 @@ namespace SwAioSoftware.Addin.UI
         private void OnSaveApiKeyClick(object sender, RoutedEventArgs e)
         {
             AiRenderService.SaveApiKey(ApiKeyBox.Password);
-            UpdateStatusText.Text = "Gemini API anahtarı yerel olarak kaydedildi.";
-        }
-
-        private void OnSaveGitHubTokenClick(object sender, RoutedEventArgs e)
-        {
-            UpdateService.SaveGitHubToken(GitHubTokenBox.Password);
-            UpdateStatusText.Text = "GitHub token yerel olarak kaydedildi.";
+            UpdateStatusText.Text = "Gemini API anahtarı kaydedildi.";
         }
 
         private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
@@ -60,7 +53,7 @@ namespace SwAioSoftware.Addin.UI
             }
             else
             {
-                UpdateStatusText.Text = "Eklenti güncel (v1.1.1).";
+                UpdateStatusText.Text = "Eklenti güncel (v1.2.0).";
             }
         }
 
@@ -73,7 +66,7 @@ namespace SwAioSoftware.Addin.UI
 
             bool started = await _updateService.DownloadAndInstallUpdateAsync(_pendingUpdate);
             UpdateStatusText.Text = started
-                ? "Kurulum başlatıldı! Güncellemenin tamamlanması için SolidWorks'ü kapatıp yeniden açın."
+                ? "Kurulum başlatıldı! Güncellemenin tamamlanması için SolidWorks'ü kapatıp açın."
                 : "Güncelleme indirilemedi.";
         }
     }

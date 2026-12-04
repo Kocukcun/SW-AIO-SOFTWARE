@@ -1,47 +1,99 @@
 <UserControl x:Class="SwAioSoftware.Addin.UI.RenderAiView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             Background="#272730" Foreground="#F3F4F6">
+             Background="Transparent" Foreground="#F4F4F5" FontFamily="Segoe UI">
+    <UserControl.Resources>
+        <Style x:Key="FlatBtn" TargetType="Button">
+            <Setter Property="Background" Value="#1E1E26"/>
+            <Setter Property="Foreground" Value="#E4E4E7"/>
+            <Setter Property="BorderBrush" Value="#2E2E38"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="10,7"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#272732"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="RenderBtn" TargetType="Button" BasedOn="{StaticResource FlatBtn}">
+            <Setter Property="Background" Value="#059669"/>
+            <Setter Property="BorderBrush" Value="#10B981"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#047857"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="10">
-            <TextBlock Text="RenderAISW — Viewport AI Render" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
+        <StackPanel Margin="0,4,0,0">
+            <Button Style="{StaticResource FlatBtn}" Content="1. Viewport Yakala" Margin="0,0,0,8" Click="OnCaptureClick"/>
 
-            <Button Content="1. Viewport Görüntüsünü Yakala" Height="32" Margin="0,0,0,8" Click="OnCaptureClick"/>
-
-            <Border Height="140" Background="#18181B" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
-                <Image x:Name="ViewportPreviewImage" Stretch="Uniform"/>
+            <Border Height="130" Background="#18181F" BorderBrush="#2E2E38" BorderThickness="1" CornerRadius="6" Margin="0,0,0,10">
+                <Image x:Name="ViewportPreviewImage" Stretch="Uniform" Margin="2"/>
             </Border>
 
-            <TextBlock Text="Malzeme / Yüzey Ön Ayarı" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
-            <ComboBox x:Name="MaterialPresetBox" Margin="0,0,0,8" SelectedIndex="0">
+            <TextBlock Text="MALZEME ÖN AYARI" FontSize="10" FontWeight="SemiBold" Foreground="#71717A" Margin="2,0,0,4"/>
+            <ComboBox x:Name="MaterialPresetBox" Margin="0,0,0,10" SelectedIndex="0" Height="28">
                 <ComboBoxItem Content="Fırçalanmış Alüminyum &amp; Pleksi"/>
                 <ComboBoxItem Content="Doğal Meşe Ahşap &amp; Mat Siyah Metal"/>
                 <ComboBoxItem Content="Parlak Lake &amp; Krom Detay"/>
-                <ComboBoxItem Content="Açık Hava Reklam Panosu (LED Aydınlatmalı)"/>
+                <ComboBoxItem Content="Açık Hava Reklam Panosu (LED)"/>
             </ComboBox>
 
-            <TextBlock Text="AI Render Prompt (Malzeme, Işık, Ortam)" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
+            <TextBlock Text="PROMPT" FontSize="10" FontWeight="SemiBold" Foreground="#71717A" Margin="2,0,0,4"/>
             <TextBox x:Name="PromptTextBox"
-                     Height="68"
+                     Height="64"
                      TextWrapping="Wrap"
                      AcceptsReturn="True"
                      VerticalScrollBarVisibility="Auto"
-                     Background="#18181B"
-                     Foreground="#F3F4F6"
-                     BorderBrush="#3F3F46"
-                     Padding="6"
+                     Background="#18181F"
+                     Foreground="#F4F4F5"
+                     BorderBrush="#2E2E38"
+                     Padding="7"
                      Margin="0,0,0,10"
                      Text="Fotogerçekçi stüdyo ışığı, keskin kenar yansımaları, temiz mimari arka plan."/>
 
-            <Button Content="2. AI Render Oluştur" Height="36" Background="#10B981" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,8" Click="OnGenerateRenderClick"/>
+            <Button Style="{StaticResource RenderBtn}" Content="2. AI Render Oluştur" Height="34" Margin="0,0,0,8" Click="OnGenerateRenderClick"/>
 
-            <Border Height="160" Background="#18181B" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Margin="0,0,0,8">
-                <Image x:Name="RenderOutputImage" Stretch="Uniform"/>
+            <Border Height="145" Background="#18181F" BorderBrush="#2E2E38" BorderThickness="1" CornerRadius="6" Margin="0,0,0,8">
+                <Image x:Name="RenderOutputImage" Stretch="Uniform" Margin="2"/>
             </Border>
 
-            <Button x:Name="SaveRenderButton" Content="Render Görselini Kaydet" Height="30" IsEnabled="False" Margin="0,0,0,6" Click="OnSaveRenderClick"/>
-
-            <TextBlock x:Name="StatusText" Text="Hazır." FontSize="11" Foreground="#9CA3AF" TextWrapping="Wrap"/>
+            <Button x:Name="SaveRenderButton" Style="{StaticResource FlatBtn}" Content="Render Görselini Kaydet" IsEnabled="False" Margin="0,0,0,6" Click="OnSaveRenderClick"/>
+            <TextBlock x:Name="StatusText" Text="Hazır." FontSize="11" Foreground="#71717A" TextWrapping="Wrap"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>

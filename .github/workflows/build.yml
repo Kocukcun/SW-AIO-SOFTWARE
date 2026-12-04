@@ -1,0 +1,39 @@
+name: Build SW-AIO-SOFTWARE (Windows x64)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - 'src/**'
+      - 'installer/**'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Restore NuGet packages & Build Release x64
+        run: msbuild SW-AIO-SOFTWARE.sln /t:Restore,Build /p:Configuration=Release /p:Platform=x64 /m
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Setup.exe
+        run: '"C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\SwAioSoftware.iss'
+
+      - name: Upload Build Artifacts (DLL + Setup.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: SW-AIO-SOFTWARE-x64
+          path: |
+            src/SwAioSoftware.Addin/bin/x64/Release/net48/**
+            installer/Output/*.exe
+          retention-days: 30

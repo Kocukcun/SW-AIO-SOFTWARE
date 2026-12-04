@@ -16,8 +16,6 @@ namespace SwAioSoftware.Addin.UI
         {
             InitializeComponent();
             _swApp = swApp;
-            RenderView.Initialize(swApp);
-            ApiKeyBox.Password = AiRenderService.LoadApiKey();
         }
 
         private void OnDxfClick(object sender, RoutedEventArgs e) => DxfExportCommand.Execute(_swApp);
@@ -25,12 +23,6 @@ namespace SwAioSoftware.Addin.UI
         private void OnShelfPinClick(object sender, RoutedEventArgs e) => ShelfPinCommand.Execute(_swApp);
         private void OnExplodeClick(object sender, RoutedEventArgs e) => ExplodeCommand.Execute(_swApp);
         private void OnBomClick(object sender, RoutedEventArgs e) => BomBalloonCommand.Execute(_swApp);
-
-        private void OnSaveApiKeyClick(object sender, RoutedEventArgs e)
-        {
-            AiRenderService.SaveApiKey(ApiKeyBox.Password);
-            UpdateStatusText.Text = "Gemini API anahtarı kaydedildi.";
-        }
 
         private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
         {
@@ -52,7 +44,7 @@ namespace SwAioSoftware.Addin.UI
             }
             else
             {
-                UpdateStatusText.Text = "Eklenti güncel (v1.2.1).";
+                UpdateStatusText.Text = "Eklenti güncel (v1.3.0).";
             }
         }
 

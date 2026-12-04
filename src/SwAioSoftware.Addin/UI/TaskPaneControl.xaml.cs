@@ -16,6 +16,7 @@ namespace SwAioSoftware.Addin.UI
             InitializeComponent();
             _swApp = swApp;
             RenderView.Initialize(swApp);
+            ApiKeyBox.Password = AiRenderService.LoadApiKey();
         }
 
         private void OnDxfClick(object sender, RoutedEventArgs e) => DxfExportCommand.Execute(_swApp);
@@ -24,6 +25,12 @@ namespace SwAioSoftware.Addin.UI
         private void OnExplodeClick(object sender, RoutedEventArgs e) => ExplodeCommand.Execute(_swApp);
         private void OnBomClick(object sender, RoutedEventArgs e) => BomBalloonCommand.Execute(_swApp);
         private void OnTitleBlockWizardClick(object sender, RoutedEventArgs e) => TitleBlockWizardCommand.Execute(_swApp);
+
+        private void OnSaveApiKeyClick(object sender, RoutedEventArgs e)
+        {
+            AiRenderService.SaveApiKey(ApiKeyBox.Password);
+            UpdateStatusText.Text = "API anahtarı yerel olarak kaydedildi.";
+        }
 
         private async void OnCheckUpdatesClick(object sender, RoutedEventArgs e)
         {

@@ -2,7 +2,7 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="SW-AIO — Antet Oluşturma Sihirbazı"
-        Height="470" Width="420"
+        Height="510" Width="440"
         WindowStartupLocation="CenterScreen"
         ResizeMode="NoResize"
         Background="#1E1E24" Foreground="#F3F4F6">
@@ -15,7 +15,7 @@
 
         <StackPanel Grid.Row="0" Margin="0,0,0,12">
             <TextBlock Text="Antet Oluşturma Sihirbazı" FontSize="16" FontWeight="Bold" Foreground="#60A5FA"/>
-            <TextBlock Text="NÖ_A3 / NÖ_A4 şablonları ve özel özellikler" FontSize="11" Foreground="#9CA3AF"/>
+            <TextBlock Text="NÖ_A3 / NÖ_A4 şablonları, sayfa formatı ve özel özellikler" FontSize="11" Foreground="#9CA3AF"/>
         </StackPanel>
 
         <StackPanel Grid.Row="1">
@@ -24,6 +24,8 @@
                 <ComboBoxItem Content="A3 (NÖ_A3)"/>
                 <ComboBoxItem Content="A4 (NÖ_A4)"/>
             </ComboBox>
+
+            <CheckBox x:Name="ApplySheetFormatCheck" Content="Teknik resimde sayfa formatını (.slddrt) uygula / yenile" IsChecked="True" Foreground="#D1D5DB" Margin="0,0,0,10"/>
 
             <TextBlock Text="Parça / Proje Adı" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
             <TextBox x:Name="PartNameBox" Margin="0,0,0,8" Padding="5"/>
@@ -70,9 +72,17 @@
             </Grid>
         </StackPanel>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
-            <Button Content="İptal" Width="85" Height="32" Margin="0,0,8,0" Click="OnCancelClick"/>
-            <Button Content="Antete Uygula" Width="130" Height="32" Background="#2563EB" Foreground="White" FontWeight="SemiBold" Click="OnApplyClick"/>
-        </StackPanel>
+        <Grid Grid.Row="2" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Content="Yeni Teknik Resim Aç" Width="145" Height="32" Click="OnNewDrawingClick"/>
+            <StackPanel Grid.Column="2" Orientation="Horizontal">
+                <Button Content="İptal" Width="75" Height="32" Margin="0,0,8,0" Click="OnCancelClick"/>
+                <Button Content="Antete Uygula" Width="125" Height="32" Background="#2563EB" Foreground="White" FontWeight="SemiBold" Click="OnApplyClick"/>
+            </StackPanel>
+        </Grid>
     </Grid>
 </Window>

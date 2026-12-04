@@ -20,20 +20,27 @@
             </TabItem>
             <TabItem Header="Araçlar">
                 <ScrollViewer VerticalScrollBarVisibility="Auto">
-                    <StackPanel Margin="10" Spacing="8">
-                        <TextBlock Text="Hızlı Araçlar" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,4"/>
-                        <Button Content="DXF Sistemi (1:1 Panel)" Height="32" Click="OnDxfClick"/>
-                        <Button Content="Minifix Sistem" Height="32" Click="OnMinifixClick"/>
-                        <Button Content="Raf Hareketli Sistem" Height="32" Click="OnShelfPinClick"/>
-                        <Button Content="Patlatma Sistem" Height="32" Click="OnExplodeClick"/>
-                        <Button Content="BOM ve Balon Sistem" Height="32" Click="OnBomClick"/>
-                        <Separator Margin="0,6"/>
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Çok Gövdeli Parça Araçları" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
+                        <Button Content="DXF Sistemi (1:1 Panel)" Height="32" Margin="0,0,0,6" Click="OnDxfClick"/>
+                        <Button Content="Minifix Sistem" Height="32" Margin="0,0,0,6" Click="OnMinifixClick"/>
+                        <Button Content="Raf Hareketli Sistem" Height="32" Margin="0,0,0,6" Click="OnShelfPinClick"/>
+                        <Button Content="Patlatma Sistem" Height="32" Margin="0,0,0,6" Click="OnExplodeClick"/>
+                        <Button Content="BOM ve Balon Sistem" Height="32" Margin="0,0,0,8" Click="OnBomClick"/>
+                        <Separator Margin="0,4,0,8"/>
                         <Button Content="Antet Oluşturma Sihirbazı" Height="36" Background="#2563EB" Foreground="White" Click="OnTitleBlockWizardClick"/>
                     </StackPanel>
                 </ScrollViewer>
             </TabItem>
             <TabItem Header="Ayarlar">
                 <StackPanel Margin="10">
+                    <TextBlock Text="RenderAISW API Anahtarı" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,4"/>
+                    <TextBlock Text="Gemini API Key (yerel olarak AppData içinde saklanır):" FontSize="11" Foreground="#9CA3AF" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                    <PasswordBox x:Name="ApiKeyBox" Height="28" Margin="0,0,0,6"/>
+                    <Button Content="API Anahtarını Kaydet" Height="30" Margin="0,0,0,12" Click="OnSaveApiKeyClick"/>
+
+                    <Separator Margin="0,0,0,10"/>
+
                     <TextBlock Text="Ortam &amp; Güncelleme" FontWeight="SemiBold" FontSize="13" Margin="0,0,0,8"/>
                     <Button Content="Güncellemeleri Kontrol Et" Height="32" Margin="0,0,0,8" Click="OnCheckUpdatesClick"/>
                     <TextBlock x:Name="UpdateStatusText" Text="Sürüm: v1.0.0" Foreground="#9CA3AF" FontSize="11" TextWrapping="Wrap"/>

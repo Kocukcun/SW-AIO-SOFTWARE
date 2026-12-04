@@ -8,7 +8,7 @@
 
             <Button Content="1. Viewport Görüntüsünü Yakala" Height="32" Margin="0,0,0,8" Click="OnCaptureClick"/>
 
-            <Border Height="150" Background="#18181B" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
+            <Border Height="140" Background="#18181B" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Margin="0,0,0,10">
                 <Image x:Name="ViewportPreviewImage" Stretch="Uniform"/>
             </Border>
 
@@ -22,7 +22,7 @@
 
             <TextBlock Text="AI Render Prompt (Malzeme, Işık, Ortam)" FontSize="11" Foreground="#D1D5DB" Margin="0,0,0,4"/>
             <TextBox x:Name="PromptTextBox"
-                     Height="72"
+                     Height="68"
                      TextWrapping="Wrap"
                      AcceptsReturn="True"
                      VerticalScrollBarVisibility="Auto"
@@ -33,9 +33,15 @@
                      Margin="0,0,0,10"
                      Text="Fotogerçekçi stüdyo ışığı, keskin kenar yansımaları, temiz mimari arka plan."/>
 
-            <Button Content="2. AI Render Oluştur" Height="36" Background="#10B981" Foreground="White" FontWeight="SemiBold" Click="OnGenerateRenderClick"/>
+            <Button Content="2. AI Render Oluştur" Height="36" Background="#10B981" Foreground="White" FontWeight="SemiBold" Margin="0,0,0,8" Click="OnGenerateRenderClick"/>
 
-            <TextBlock x:Name="StatusText" Text="Hazır." FontSize="11" Foreground="#9CA3AF" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            <Border Height="160" Background="#18181B" BorderBrush="#3F3F46" BorderThickness="1" CornerRadius="4" Margin="0,0,0,8">
+                <Image x:Name="RenderOutputImage" Stretch="Uniform"/>
+            </Border>
+
+            <Button x:Name="SaveRenderButton" Content="Render Görselini Kaydet" Height="30" IsEnabled="False" Margin="0,0,0,6" Click="OnSaveRenderClick"/>
+
+            <TextBlock x:Name="StatusText" Text="Hazır." FontSize="11" Foreground="#9CA3AF" TextWrapping="Wrap"/>
         </StackPanel>
     </ScrollViewer>
 </UserControl>
